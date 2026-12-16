@@ -65,7 +65,7 @@
   };
 
   // 수행실적 페이지: 카드 그리드
-  document.querySelectorAll('.project-grid').forEach(grid => {
+  document.querySelectorAll('.project-grid:not(#projectGrid)').forEach(grid => {
     PROJECTS.forEach(p => {
       const card = el('article', 'project-card'); card.dataset.field = p.field;
       card.append(badges(p), el('h3', null, p.name), el('p', null, p.desc));
