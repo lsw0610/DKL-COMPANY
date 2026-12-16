@@ -1,21 +1,22 @@
-# dkl-site
+# (주)디케이엘 새 홈페이지
 
-(주)디케이엘 회사 소개 사이트 (정적 HTML/CSS).
+구조검토 · 개발행위 · 측량 세 사업분야 중심의 회사 홈페이지입니다. 빌드 과정 없는 HTML/CSS/JS 정적 사이트이며 GitHub Pages로 배포합니다.
 
-현재 dkleng.co.kr의 내용을 기준으로 텍스트를 옮겨 만든 초안입니다.
+## 페이지
+| 파일 | 내용 |
+|---|---|
+| index.html | 홈 (사업분야 3개 카드, 강점, 절차, 최근 실적) |
+| structure.html | 구조검토 |
+| development.html | 개발행위허가 |
+| survey.html | 측량 |
+| about.html | 회사소개 (인사말, 자격·등록, 보유장비) |
+| projects.html | 수행실적 (분야별 보기) |
+| contact.html | 고객문의 · 오시는 길 |
 
-## 구성
+## 자주 고치는 곳
+- 수행실적 추가: `assets/js/main.js` 맨 위 `PROJECTS` 목록에 한 줄 추가 (홈과 수행실적 페이지에 함께 반영)
+- 색상·글꼴: `assets/css/style.css` 맨 위 `:root`
+- 문의 접수: `assets/js/contact.js` (기존 dkleng.co.kr 과 같은 Google Apps Script 접수 시스템 사용)
 
-- `index.html` : 메인 페이지 (회사소개, 사업분야, 업무절차, 인증현황, 보유장비, 서비스 지역, 수행실적, 오시는 길)
-- `styles.css` : 스타일
-
-## 확인 방법
-
-`index.html`을 브라우저로 열면 됩니다.
-
-## 아직 옮기지 않은 것
-
-- 자격·등록 증빙 이미지 (텍스트 정보만 옮김)
-- 장비 사진, 3D 일러스트
-- 고객 상담 접수 폼과 접수 현황 게시판 (Google Apps Script 연동 필요)
-- 방문자 집계 표시
+## 미리보기
+폴더에서 `python3 -m http.server` 실행 후 http://localhost:8000 접속
