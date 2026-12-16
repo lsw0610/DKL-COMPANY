@@ -490,3 +490,4 @@ body.menu-open{overflow:hidden}
 .ai-text p{color:var(--text);margin:0;font-size:15px}
 @media print{.header,.share-bar,.cta-band,.footer,.backtop{display:none}}
 @media(max-width:860px){.area-visual{min-height:280px;padding-bottom:36px}.ai-row{grid-template-columns:1fr;gap:20px}.ai-row .ai-img{order:0!important}.area-hero-img{margin-bottom:50px}}
+html{color-scheme:light;background:#fff}body{background:#fff}
