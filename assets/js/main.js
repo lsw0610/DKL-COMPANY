@@ -15,13 +15,6 @@
   fm?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && fm && !fm.hidden) setMenu(false); });
 
-  /* 메인: 스크롤하면 투명 헤더를 흰색으로 */
-  const header = $('siteHeader');
-  if (document.body.classList.contains('home') && header) {
-    const onScroll = () => header.classList.toggle('solid', window.scrollY > 40);
-    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
   /* 맨 위로 버튼: 조금 내려가면 표시 */
   const backtop = document.querySelector('.backtop');
   const onTop = () => backtop?.classList.toggle('show', window.scrollY > 400);

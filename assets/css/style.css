@@ -413,3 +413,32 @@ body.menu-open{overflow:hidden}
 .backtop{opacity:0;pointer-events:none;transition:opacity .3s}.backtop.show{opacity:1;pointer-events:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero-shade{background:linear-gradient(180deg,#051d3480 0%,#051d3400 30%,#051d3400 75%,#051d3466 100%)}
+
+/* v3: 기존 dkleng.co.kr 과 같은 흰색 한 줄 헤더 */
+.header,body.home .header{position:sticky;top:0;background:#fff;color:var(--ink);height:86px;border-bottom:1px solid #e6eef2;box-shadow:0 2px 15px #002c4b09}
+.header-in{gap:30px}
+.brand{flex:0 0 250px}
+.nav{display:flex;align-items:center;justify-content:center;gap:28px;flex:1;height:auto}
+.nav>a,.nav-dd>a{display:inline-flex;align-items:center;gap:6px;padding:8px 0;font-size:15px;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s}
+.nav a:hover{color:var(--blue)}
+.nav a[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
+.caret{font-size:11px}
+.nav-dd{position:relative}
+.nav-dd-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;min-width:160px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px #0b26431a;padding:8px 0;opacity:0;visibility:hidden;transition:opacity .2s}
+.nav-dd-menu:before{content:'';position:absolute;left:0;right:0;top:-12px;height:12px}
+.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{opacity:1;visibility:visible}
+.nav-dd-menu a{display:block;padding:10px 18px;font-size:14px;font-weight:500}
+.nav-dd-menu a:hover{background:var(--bg)}
+.header-cta,body.home .header .header-cta{background:var(--navy);border:0;color:#fff;padding:15px 24px;font-size:14px;font-weight:700}
+.header-cta span{padding-left:14px;color:#7adbf6}
+.menu-toggle{display:none}.menu-toggle span,body.home .header .menu-toggle span{background:#14304a}
+.hero-full{height:calc(100vh - 86px)}
+.page-tabs{top:86px}
+.fm-list{display:flex;flex-direction:column}
+.fm-list .fm-top{font-size:22px;font-weight:700;padding:12px 0;border-bottom:1px solid #ffffff22}
+.fm-list .fm-sub{color:#b9cfdc;padding:8px 0 8px 16px;font-size:15px}
+.area-map{background:#eaf2f6;padding:26px;display:grid;place-items:center}
+.area-map img{width:min(100%,520px)}
+@media(max-width:1240px){.brand{flex-basis:200px}.nav{gap:18px}.nav>a,.nav-dd>a{font-size:14px}.header-cta{padding:12px 16px}}
+@media(max-width:1060px){.nav{display:none}.menu-toggle{display:block;margin-left:auto}.header-cta{margin-left:auto}}
+@media(max-width:860px){.header,body.home .header{height:68px}.hero-full{height:calc(100vh - 68px)}.page-tabs{top:68px}.header-cta{display:none}.brand{flex-basis:190px}}
