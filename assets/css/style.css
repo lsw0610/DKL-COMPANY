@@ -491,3 +491,6 @@ body.menu-open{overflow:hidden}
 @media print{.header,.share-bar,.cta-band,.footer,.backtop{display:none}}
 @media(max-width:860px){.area-visual{min-height:280px;padding-bottom:36px}.ai-row{grid-template-columns:1fr;gap:20px}.ai-row .ai-img{order:0!important}.area-hero-img{margin-bottom:50px}}
 html{color-scheme:light;background:#fff}body{background:#fff}
+
+/* v6: 사업영역 상단 비주얼 = 사진 없이 그라데이션 */
+.area-visual{background:linear-gradient(120deg,#051d34 0%,#0b2f57 45%,#0f4c8a 80%,#008bc2 100%)}
