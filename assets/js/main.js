@@ -111,4 +111,12 @@
     }
     empty.hidden = shown > 0;
   });
+
+  /* 사업영역 상세: 인쇄 · 주소 복사 */
+  document.querySelectorAll('.share-btn').forEach(b => b.addEventListener('click', async () => {
+    const st = document.querySelector('.share-status');
+    if (b.dataset.act === 'print') { window.print(); return; }
+    try { await navigator.clipboard.writeText(location.href); st.textContent = '주소를 복사했습니다.'; }
+    catch { st.textContent = location.href; }
+  }));
 })();

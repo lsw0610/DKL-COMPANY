@@ -14,6 +14,7 @@
 | contact.html | 고객문의 · 오시는 길 |
 
 ## 자주 고치는 곳
+- 사업영역 상세 페이지 이미지: `assets/img/biz/` 의 `<분야>-visual.jpg`(상단 배너), `-intro.jpg`(대표 이미지), `-item1~3.jpg`(주요 분야)를 **같은 파일 이름으로** 바꿔 넣기. 분야 이름: safety(옹벽 안전점검), structure(구조검토), development(개발행위), survey(측량)
 - 메인 배경 영상: `assets/video/hero.mp4` 파일을 넣으면 자동으로 재생됩니다 (없으면 배경 사진 표시). 용량은 10MB 이하 권장
 - 상단 메뉴·전체메뉴: 모든 페이지 상단 `<header>`와 `#fullMenu` 블록
 - 수행실적 추가: `assets/js/main.js` 맨 위 `PROJECTS` 목록에 한 줄 추가 (홈과 수행실적 페이지에 함께 반영)
