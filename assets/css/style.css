@@ -411,3 +411,5 @@ body.menu-open{overflow:hidden}
 }
 @media(max-width:480px){.fm-grid{grid-template-columns:1fr}.pl-card{grid-template-columns:1fr}.pl-thumb{height:150px}}
 .backtop{opacity:0;pointer-events:none;transition:opacity .3s}.backtop.show{opacity:1;pointer-events:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-shade{background:linear-gradient(180deg,#051d3480 0%,#051d3400 30%,#051d3400 75%,#051d3466 100%)}
