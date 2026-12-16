@@ -23,10 +23,18 @@
   /* 메인: 배경 영상 파일이 없으면 영상 자리를 숨기고 배경 사진을 보여줌 */
   const video = document.querySelector('.hero-video');
   if (video) {
-    const src = video.querySelector('source');
-    // 큰 화면(가로 1280px 이상)에서는 1080p 영상, 그 외에는 720p 영상
-    if (window.innerWidth >= 1280 && !matchMedia('(prefers-reduced-data: reduce)').matches) { src.src = 'assets/video/hero-1080.mp4'; video.load(); }
-    src.addEventListener('error', () => video.remove());
+    // 큰 화면(가로 1280px 이상)은 1080p, 그 외는 720p. 1080p를 못 읽으면 720p로, 그것도 못 읽으면 첫 장면 사진만 표시
+    const list = window.innerWidth >= 1280 ? ['assets/video/hero-1080.mp4', 'assets/video/hero.mp4'] : ['assets/video/hero.mp4'];
+    let n = 0;
+    const tryNext = () => {
+      if (n >= list.length) return;
+      video.src = list[n++];
+      video.load();
+      const p = video.play(); if (p) p.catch(() => {});
+    };
+    video.addEventListener('error', tryNext);
+    video.querySelector('source')?.remove();
+    tryNext();
   }
 
   /* 숫자 띠: 화면에 보이면 0부터 올라가는 효과 */
