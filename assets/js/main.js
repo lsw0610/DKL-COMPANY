@@ -1,45 +1,92 @@
-// 공통: 모바일 메뉴, 수행실적 목록
+// 공통: 전체메뉴, 헤더 스크롤 상태, 숫자 카운트, 수행실적 목록
 (() => {
-  const toggle = document.getElementById('menuToggle');
-  const nav = document.getElementById('nav');
-  toggle?.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
-  });
+  const $ = id => document.getElementById(id);
+
+  /* 전체메뉴 열기/닫기 */
+  const fm = $('fullMenu'), openBtn = $('menuToggle'), closeBtn = $('menuClose');
+  const setMenu = open => {
+    fm.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
+    openBtn.setAttribute('aria-expanded', String(open));
+    if (open) closeBtn.focus(); else openBtn.focus();
+  };
+  openBtn?.addEventListener('click', () => setMenu(true));
+  closeBtn?.addEventListener('click', () => setMenu(false));
+  fm?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && fm && !fm.hidden) setMenu(false); });
+
+  /* 메인: 스크롤하면 투명 헤더를 흰색으로 */
+  const header = $('siteHeader');
+  if (document.body.classList.contains('home') && header) {
+    const onScroll = () => header.classList.toggle('solid', window.scrollY > 40);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* 맨 위로 버튼: 조금 내려가면 표시 */
+  const backtop = document.querySelector('.backtop');
+  const onTop = () => backtop?.classList.toggle('show', window.scrollY > 400);
+  onTop(); window.addEventListener('scroll', onTop, { passive: true });
+
+  /* 메인: 배경 영상 파일이 없으면 영상 자리를 숨기고 배경 사진을 보여줌 */
+  const video = document.querySelector('.hero-video');
+  video?.querySelector('source')?.addEventListener('error', () => video.remove());
+
+  /* 숫자 띠: 화면에 보이면 0부터 올라가는 효과 */
+  const counters = document.querySelectorAll('.count');
+  if (counters.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const el = en.target, to = Number(el.dataset.to), start = to > 1000 ? to - 40 : 0, t0 = performance.now();
+      const tick = now => { const k = Math.min(1, (now - t0) / 1200); el.textContent = Math.round(start + (to - start) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), { threshold: .5 });
+    counters.forEach(c => io.observe(c));
+  }
 
   /* ------------------------------------------------------------
-   * 수행실적 목록 — 여기만 고치면 홈과 수행실적 페이지에 함께 반영됩니다.
+   * 수행실적 목록 — 여기만 고치면 메인과 수행실적 페이지에 함께 반영됩니다.
    * field: structure(구조검토) / development(개발행위) / survey(측량)
    * status: '진행중' 또는 '진행완료'  (위에 있을수록 최근 실적)
+   * img: 썸네일 이미지 (assets/img 안의 파일), tags: 해시태그
    * ------------------------------------------------------------ */
   const PROJECTS = [
-    { field: 'structure', status: '진행중',   name: '김해시 상동면 우계리 일원',   desc: '옹벽 구조물 안전점검' },
-    { field: 'structure', status: '진행중',   name: '김해시 한림면 안곡로 일원',   desc: '옹벽 구조물 안전점검' },
-    { field: 'structure', status: '진행중',   name: '김해시 주촌면 내삼리 일원',   desc: '옹벽 구조물 안전점검' },
-    { field: 'structure', status: '진행완료', name: '경상남도 함안군 가야읍 일원', desc: '옹벽 구조물 안전점검' },
-    { field: 'structure', status: '진행완료', name: '김해시 상동면 매리 2단',      desc: '옹벽 구조물 안전점검' },
-    { field: 'structure', status: '진행완료', name: '김해시 상방동 일원',          desc: '교량 구조물 안전점검' },
+    { field: 'structure', status: '진행중',   name: '김해시 상동면 우계리 일원',   desc: '옹벽 구조물 안전점검', img: 'service-reinforced-earth-wall.webp', tags: ['옹벽', '안전점검'] },
+    { field: 'structure', status: '진행중',   name: '김해시 한림면 안곡로 일원',   desc: '옹벽 구조물 안전점검', img: 'service-concrete-wall.webp',        tags: ['옹벽', '안전점검'] },
+    { field: 'structure', status: '진행중',   name: '김해시 주촌면 내삼리 일원',   desc: '옹벽 구조물 안전점검', img: 'service-reinforced-earth-wall.webp', tags: ['옹벽', '안전점검'] },
+    { field: 'structure', status: '진행완료', name: '경상남도 함안군 가야읍 일원', desc: '옹벽 구조물 안전점검', img: 'service-concrete-wall.webp',        tags: ['옹벽', '함안군'] },
+    { field: 'structure', status: '진행완료', name: '김해시 상동면 매리 2단',      desc: '옹벽 구조물 안전점검', img: 'service-reinforced-earth-wall.webp', tags: ['2단 옹벽', '안전점검'] },
+    { field: 'structure', status: '진행완료', name: '김해시 상방동 일원',          desc: '교량 구조물 안전점검', img: 'service-bridge.webp',               tags: ['교량', '안전점검'] },
   ];
   const FIELD_LABEL = { structure: '구조검토', development: '개발행위', survey: '측량' };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const badges = p => {
+    const b = el('div', 'badges');
+    b.append(el('span', 'badge ' + p.field, FIELD_LABEL[p.field] || p.field), el('span', 'badge' + (p.status === '진행중' ? ' ongoing' : ''), p.status));
+    return b;
+  };
 
+  // 수행실적 페이지: 카드 그리드
   document.querySelectorAll('.project-grid').forEach(grid => {
-    const limit = Number(grid.dataset.limit) || PROJECTS.length;
-    PROJECTS.slice(0, limit).forEach(p => {
-      const card = document.createElement('article');
-      card.className = 'project-card';
-      card.dataset.field = p.field;
-      const badges = document.createElement('div'); badges.className = 'badges';
-      const f = document.createElement('span'); f.className = 'badge ' + p.field; f.textContent = FIELD_LABEL[p.field] || p.field;
-      const s = document.createElement('span'); s.className = 'badge' + (p.status === '진행중' ? ' ongoing' : ''); s.textContent = p.status;
-      badges.append(f, s);
-      const h = document.createElement('h3'); h.textContent = p.name;
-      const d = document.createElement('p'); d.textContent = p.desc;
-      card.append(badges, h, d);
+    PROJECTS.forEach(p => {
+      const card = el('article', 'project-card'); card.dataset.field = p.field;
+      card.append(badges(p), el('h3', null, p.name), el('p', null, p.desc));
       grid.append(card);
     });
   });
+  // 메인: 썸네일 + 해시태그 카드
+  document.querySelectorAll('.project-list').forEach(list => {
+    PROJECTS.slice(0, Number(list.dataset.limit) || 4).forEach(p => {
+      const card = el('article', 'pl-card');
+      const th = el('div', 'pl-thumb'); const img = el('img'); img.src = 'assets/img/' + p.img; img.alt = ''; img.loading = 'lazy'; th.append(img);
+      const body = el('div', 'pl-body'); const tags = el('div', 'tags');
+      (p.tags || []).forEach(t => tags.append(el('span', null, '#' + t)));
+      body.append(badges(p), el('h3', null, p.name), el('p', null, p.desc), tags);
+      card.append(th, body); list.append(card);
+    });
+  });
 
+  // 수행실적 페이지: 분야별 보기
   const filter = document.querySelector('.filter');
   filter?.addEventListener('click', e => {
     const btn = e.target.closest('button[data-filter]');
@@ -51,14 +98,11 @@
       c.hidden = key !== 'all' && c.dataset.field !== key;
       if (!c.hidden) shown++;
     });
-    let empty = document.getElementById('projectEmpty');
-    if (!shown) {
-      if (!empty) {
-        empty = document.createElement('p'); empty.id = 'projectEmpty'; empty.className = 'note';
-        empty.textContent = '이 분야의 실적은 준비 중입니다.';
-        document.querySelector('.project-grid').after(empty);
-      }
-      empty.hidden = false;
-    } else if (empty) empty.hidden = true;
+    let empty = $('projectEmpty');
+    if (!empty) {
+      empty = el('p', 'note', '이 분야의 실적은 준비 중입니다.'); empty.id = 'projectEmpty';
+      document.querySelector('.project-grid').after(empty);
+    }
+    empty.hidden = shown > 0;
   });
 })();

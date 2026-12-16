@@ -14,6 +14,8 @@
 | contact.html | 고객문의 · 오시는 길 |
 
 ## 자주 고치는 곳
+- 메인 배경 영상: `assets/video/hero.mp4` 파일을 넣으면 자동으로 재생됩니다 (없으면 배경 사진 표시). 용량은 10MB 이하 권장
+- 상단 메뉴·전체메뉴: 모든 페이지 상단 `<header>`와 `#fullMenu` 블록
 - 수행실적 추가: `assets/js/main.js` 맨 위 `PROJECTS` 목록에 한 줄 추가 (홈과 수행실적 페이지에 함께 반영)
 - 색상·글꼴: `assets/css/style.css` 맨 위 `:root`
 - 문의 접수: `assets/js/contact.js` (기존 dkleng.co.kr 과 같은 Google Apps Script 접수 시스템 사용)
