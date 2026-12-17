@@ -559,3 +559,7 @@ body.home .hero-full{height:100vh;background-image:none}
 .header-cta:hover{color:var(--blue)}
 body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta{color:#fff}
 body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta span{color:#7adbf6}
+/* v12: 동영상 위 헤더 아래 흰 줄 제거, 전환 시 깜빡임 방지 */
+body.home .header{border-bottom-color:transparent;transition:none}
+body.home .header .nav>a,body.home .header .nav-dd>a,body.home .header .header-cta{transition:none}
+body.home .header.scrolled{border-bottom-color:#e6eef2}
