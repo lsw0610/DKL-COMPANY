@@ -563,3 +563,21 @@ body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta span
 body.home .header{border-bottom-color:transparent;transition:none}
 body.home .header .nav>a,body.home .header .nav-dd>a,body.home .header .header-cta{transition:none}
 body.home .header.scrolled{border-bottom-color:#e6eef2}
+
+/* v13: 기술자료 */
+.tech-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tech-chip{border:1px solid var(--line);background:#fff;padding:9px 18px;font:600 14px inherit;font-family:inherit;color:var(--text);cursor:pointer;min-height:40px}
+.tech-chip:hover{border-color:var(--blue);color:var(--blue)}
+.tech-chip.is-on{background:var(--ink,#0b253d);border-color:var(--ink,#0b253d);color:#fff}
+.tech-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tech-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);padding:28px 26px 22px;transition:transform .2s,box-shadow .2s;color:inherit}
+a.tech-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #0b26431a}
+.tech-card[hidden]{display:none}
+.tc-cat{font-size:12px;font-weight:700;color:var(--blue);margin-bottom:12px}
+.tech-card h3{font-size:19px;line-height:1.45;margin:0 0 10px;letter-spacing:-.5px}
+.tech-card p{margin:0 0 22px;color:var(--text);font-size:14px;line-height:1.7;flex:1}
+.tc-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:#7b8f9c}
+.tc-soon{background:var(--bg);padding:3px 10px;font-weight:600}
+.tech-card.is-soon .tc-more{opacity:.3}
+@media(max-width:1000px){.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tech-grid{grid-template-columns:1fr}}

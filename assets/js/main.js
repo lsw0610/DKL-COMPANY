@@ -135,3 +135,12 @@
   document.querySelectorAll('.nav-dd').forEach(dd => { dd.addEventListener('mouseenter', () => place(dd)); dd.addEventListener('focusin', () => place(dd)); });
   window.addEventListener('resize', all); window.addEventListener('load', all); all();
 })();
+
+// 기술자료 분류 필터
+(() => {
+  const chips = document.querySelectorAll('.tech-chip');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('is-on', x === c));
+    document.querySelectorAll('.tech-card').forEach(card => { card.hidden = !(c.dataset.cat === 'all' || card.dataset.cat === c.dataset.cat); });
+  }));
+})();
