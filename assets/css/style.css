@@ -239,7 +239,7 @@ button,input,select,textarea{font:inherit}
 .footer-brand{display:inline-block;background:#fff;border-radius:4px;padding:10px 14px;width:240px;margin-bottom:16px}
 .footer p{margin:2px 0}
 .footer-company{color:#fff;font-weight:700;font-size:15px}
-.footer-links{display:grid;grid-template-columns:repeat(2,auto);gap:8px 36px;align-content:start}
+.footer-links{display:grid;grid-template-columns:auto;gap:8px;align-content:start;justify-items:end}
 .footer-links a{color:#c4d5df;font-weight:600}
 .footer-links a:hover{color:#fff}
 .footer-bottom{border-top:1px solid #ffffff1f;padding-top:22px;font:12px Manrope,'Noto Sans KR',sans-serif;color:#8195a5}
