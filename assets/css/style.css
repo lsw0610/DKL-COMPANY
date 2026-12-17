@@ -599,3 +599,11 @@ a.tech-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #0b26431a}
 @media(max-width:560px){.area-tiles{grid-template-columns:1fr}}
 /* v15: 메인 동영상 위(투명 헤더)에서는 상담 문의 숨김 */
 body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta{visibility:hidden}
+
+.visitor-counter{margin:0 0 18px;padding:0}
+.visitor-stats{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 28px;margin:0}
+.visitor-stats>div{display:flex;align-items:baseline;gap:12px}
+.visitor-stats dt{font-size:12px;color:#b7c8d4}
+.visitor-stats dd{display:flex;align-items:baseline;gap:4px;margin:0;font-size:12px;color:#b7c8d4}
+.visitor-stats strong{font-size:18px;line-height:1.4;color:#fff;font-variant-numeric:tabular-nums}
+@media(max-width:440px){.visitor-stats{column-gap:22px}.visitor-stats>div{gap:9px}.visitor-stats strong{font-size:17px}}
