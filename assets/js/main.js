@@ -144,3 +144,27 @@
     document.querySelectorAll('.tech-card').forEach(card => { card.hidden = !(c.dataset.cat === 'all' || card.dataset.cat === c.dataset.cat); });
   }));
 })();
+
+// 기술자료: 블로그에서 자동으로 가져온 글(assets/data/blog.json)이 있으면 카드로 표시
+(() => {
+  const grid = document.querySelector('.tech-grid'), chipBox = document.querySelector('.tech-chips');
+  if (!grid) return;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  fetch('assets/data/blog.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(posts => {
+    if (!Array.isArray(posts) || !posts.length) return;
+    grid.replaceChildren(...posts.filter(p => /^https:\/\//.test(p.link || '')).map(p => {
+      const a = el('a', 'tech-card'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; a.dataset.cat = p.category || '';
+      a.append(el('span', 'tc-cat', p.category || p.source || ''), el('h3', '', p.title), el('p', '', p.summary || ''));
+      const f = el('div', 'tc-foot'); f.append(el('span', 'tc-date', [p.date, p.source].filter(Boolean).join(' · ')), el('span', 'tc-more', '→'));
+      a.append(f); return a;
+    }));
+    if (!chipBox) return;
+    const cats = [...new Set(posts.map(p => p.category).filter(Boolean))];
+    const mk = (cat, label, on) => { const b = el('button', 'tech-chip' + (on ? ' is-on' : ''), label); b.type = 'button'; b.dataset.cat = cat; return b; };
+    chipBox.replaceChildren(mk('all', '전체', true), ...cats.map(c => mk(c, c)));
+    chipBox.querySelectorAll('.tech-chip').forEach(c => c.addEventListener('click', () => {
+      chipBox.querySelectorAll('.tech-chip').forEach(x => x.classList.toggle('is-on', x === c));
+      grid.querySelectorAll('.tech-card').forEach(card => { card.hidden = !(c.dataset.cat === 'all' || card.dataset.cat === c.dataset.cat); });
+    }));
+  }).catch(() => {});
+})();
