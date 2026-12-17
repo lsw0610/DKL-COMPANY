@@ -431,7 +431,7 @@ body.menu-open{overflow:hidden}
 .header-in{gap:30px}
 .brand{flex:0 0 250px}
 .nav{display:flex;align-items:center;justify-content:center;gap:28px;flex:1;height:auto}
-.nav>a,.nav-dd>a{display:inline-flex;align-items:center;gap:6px;padding:8px 0;font-size:15px;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s}
+.nav>a,.nav-dd>a{display:inline-flex;align-items:center;gap:6px;padding:8px 0;font-size:15px;font-weight:600;white-space:nowrap;border-bottom:1px solid transparent;transition:color .2s}
 .nav a:hover{color:var(--blue)}
 .nav a[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
 .caret{font-size:11px}
