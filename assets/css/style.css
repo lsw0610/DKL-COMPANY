@@ -549,3 +549,7 @@ body.home .header.scrolled .logo-light,body.home .header:hover .logo-light,body.
 body.home .header.scrolled .menu-toggle span,body.home .header:hover .menu-toggle span{background:var(--ink,#0b253d)}
 body.home .hero-full{height:100vh;background-image:none}
 @media(max-width:860px){body.home .hero-full{height:100vh}}
+/* 메가 메뉴 목록을 상단 메뉴 글자 아래에 정렬 (--mega-x 는 main.js 가 계산) */
+.mega-in{grid-template-columns:var(--mega-x,250px) 220px 1fr}
+.mega-list{border-left:0;padding-left:0}
+.nav-dd-menu .mega-list a{padding-left:20px}

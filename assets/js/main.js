@@ -121,3 +121,17 @@
     catch { st.textContent = location.href; }
   }));
 })();
+
+// 메가 메뉴: 가운데 목록이 해당 상단 메뉴 글자 바로 아래에 오도록 위치 맞춤
+(() => {
+  const place = dd => {
+    const link = dd.querySelector(':scope > a'), inner = dd.querySelector('.mega-in');
+    if (!link || !inner) return;
+    const pad = parseFloat(getComputedStyle(inner).paddingLeft) || 0;
+    const x = link.getBoundingClientRect().left - inner.getBoundingClientRect().left - pad - 20;
+    inner.style.setProperty('--mega-x', Math.max(160, x) + 'px');
+  };
+  const all = () => document.querySelectorAll('.nav-dd').forEach(place);
+  document.querySelectorAll('.nav-dd').forEach(dd => { dd.addEventListener('mouseenter', () => place(dd)); dd.addEventListener('focusin', () => place(dd)); });
+  window.addEventListener('resize', all); window.addEventListener('load', all); all();
+})();
