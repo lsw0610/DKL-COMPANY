@@ -658,3 +658,9 @@
 .legacy .board-pager button:hover:not(:disabled){background:#eff6fa}
 .legacy .board-pager button.is-current{background:#0c7897;border-color:#0c7897;color:#fff}
 .legacy .board-pager button:disabled{opacity:.4;cursor:default}
+/* 지도 로딩 전/차단 시 보이는 대체 화면 (iframe 아래에 깔림) */
+.legacy .direction-map-fallback{position:absolute;inset:0 0 48px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#0b253d;text-decoration:none;
+background:linear-gradient(0deg,#ffffffb0,#ffffffb0),repeating-linear-gradient(0deg,#d7e6ee 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#d7e6ee 0 1px,transparent 1px 40px),linear-gradient(135deg,#e9f3f7,#dbe9f0)}
+.legacy .direction-map-fallback .pin{width:26px;height:26px;border-radius:50% 50% 50% 0;background:#008bc2;transform:rotate(-45deg);margin-bottom:10px;box-shadow:0 6px 14px #008bc255}
+.legacy .direction-map-fallback b{font-size:17px}.legacy .direction-map-fallback small{font-size:13px;color:#4b6475}
+.legacy .direction-map-frame{z-index:1;background:transparent}
