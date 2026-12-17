@@ -553,3 +553,9 @@ body.home .hero-full{height:100vh;background-image:none}
 .mega-in{grid-template-columns:var(--mega-x,250px) 220px 1fr}
 .mega-list{border-left:0;padding-left:0}
 .nav-dd-menu .mega-list a{padding-left:20px}
+/* v11: 상담 문의 버튼 남색 배경 제거 (글자만) */
+.header-cta,body.home .header .header-cta,body.home .header.scrolled .header-cta,body.home .header:hover .header-cta{background:transparent;border:0;color:var(--ink,#0b253d);padding:10px 0;font-size:15px;font-weight:700}
+.header-cta span{color:var(--blue)}
+.header-cta:hover{color:var(--blue)}
+body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta{color:#fff}
+body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta span{color:#7adbf6}
