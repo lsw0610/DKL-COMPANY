@@ -19,7 +19,7 @@
 - 상단 메뉴·전체메뉴: 모든 페이지 상단 `<header>`와 `#fullMenu` 블록
 - 수행실적 추가: `assets/js/main.js` 맨 위 `PROJECTS` 목록에 한 줄 추가 (홈과 수행실적 페이지에 함께 반영)
 - 색상·글꼴: `assets/css/style.css` 맨 위 `:root`
-- 문의 접수: `assets/js/contact.js` (기존 dklcompany.co.kr 과 같은 Google Apps Script 접수 시스템 사용)
+- 문의 접수: `assets/js/contact.js` (기존 dkleng.co.kr 과 같은 Google Apps Script 접수 시스템 사용)
 
 ## 미리보기
 폴더에서 `python3 -m http.server` 실행 후 http://localhost:8000 접속

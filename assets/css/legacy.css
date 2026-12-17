@@ -1,4 +1,4 @@
-/* 기존 dklcompany.co.kr 스타일 (서비스 지역·수행실적·오시는 길·고객문의 영역 전용) */
+/* 기존 dkleng.co.kr 스타일 (서비스 지역·수행실적·오시는 길·고객문의 영역 전용) */
 .legacy input,.legacy select,.legacy textarea{font:inherit}
 .legacy .container{width:min(1200px,calc(100% - 64px));margin-inline:auto}
 .legacy .topline{background:#0b2338;color:#a4c6d8;font:600 11px Manrope,sans-serif;letter-spacing:1.4px}

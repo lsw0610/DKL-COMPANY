@@ -414,7 +414,7 @@ body.menu-open{overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero-shade{background:linear-gradient(180deg,#051d3480 0%,#051d3400 30%,#051d3400 75%,#051d3466 100%)}
 
-/* v3: 기존 dklcompany.co.kr 과 같은 흰색 한 줄 헤더 */
+/* v3: 기존 dkleng.co.kr 과 같은 흰색 한 줄 헤더 */
 .header,body.home .header{position:sticky;top:0;background:#fff;color:var(--ink);height:86px;border-bottom:1px solid #e6eef2;box-shadow:0 2px 15px #002c4b09}
 .header-in{gap:30px}
 .brand{flex:0 0 250px}

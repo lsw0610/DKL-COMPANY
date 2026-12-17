@@ -1,4 +1,4 @@
-// 기존 dklcompany.co.kr 스크립트: 수행실적 시트 연동, 고객문의 게시판·접수, 주소 복사
+// 기존 dkleng.co.kr 스크립트: 수행실적 시트 연동, 고객문의 게시판·접수, 주소 복사
 // DKL customer inquiry board client (production requires Apps Script deployment).
 const CONFIG = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwKjBOCrtrxnJyYz7ILXfzWTbSmNfcaI4bdukRpvnIEdpU7XKb90y1AxepzJ7uTiTV6/exec',
