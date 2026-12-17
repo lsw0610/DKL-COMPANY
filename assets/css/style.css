@@ -533,3 +533,19 @@ html{color-scheme:light;background:#fff}body{background:#fff}
 .nav-dd-menu .mega-list a:hover i{color:var(--blue)}
 .mega-visual{background:linear-gradient(110deg,#eef3f6,#dfe9ef);background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:34px 40px}
 .mega-visual p{margin:0;font-size:15px;line-height:1.7;color:#3d5566}
+
+/* v10: 메인 화면 - 헤더를 동영상 위에 투명하게 겹침, 스크롤하거나 메뉴를 열면 흰색 */
+.brand .logo-light{display:none}
+body.home .header{position:fixed;top:0;left:0;right:0;background:transparent;border-bottom:1px solid #ffffff33;box-shadow:none;transition:background .3s,border-color .3s,box-shadow .3s}
+body.home .header .nav>a,body.home .header .nav-dd>a{color:#fff}
+body.home .header .logo-dark{display:none}
+body.home .header .logo-light{display:block}
+body.home .header .menu-toggle span{background:#fff}
+body.home .header.scrolled,body.home .header:hover,body.home .header:focus-within{background:#fff;border-bottom-color:#e6eef2;box-shadow:0 2px 15px #002c4b09}
+body.home .header.scrolled .nav>a,body.home .header.scrolled .nav-dd>a,body.home .header:hover .nav>a,body.home .header:hover .nav-dd>a,body.home .header:focus-within .nav>a,body.home .header:focus-within .nav-dd>a{color:var(--ink,#0b253d)}
+body.home .header.scrolled .nav a:hover,body.home .header:hover .nav-dd>a:hover,body.home .header:hover .nav>a:hover{color:var(--blue)}
+body.home .header.scrolled .logo-dark,body.home .header:hover .logo-dark,body.home .header:focus-within .logo-dark{display:block}
+body.home .header.scrolled .logo-light,body.home .header:hover .logo-light,body.home .header:focus-within .logo-light{display:none}
+body.home .header.scrolled .menu-toggle span,body.home .header:hover .menu-toggle span{background:var(--ink,#0b253d)}
+body.home .hero-full{height:100vh;background-image:none}
+@media(max-width:860px){body.home .hero-full{height:100vh}}

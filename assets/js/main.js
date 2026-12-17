@@ -17,7 +17,8 @@
 
   /* 맨 위로 버튼: 조금 내려가면 표시 */
   const backtop = document.querySelector('.backtop');
-  const onTop = () => backtop?.classList.toggle('show', window.scrollY > 400);
+  const hdr = document.getElementById('siteHeader');
+  const onTop = () => { backtop?.classList.toggle('show', window.scrollY > 400); hdr?.classList.toggle('scrolled', window.scrollY > 10); };
   onTop(); window.addEventListener('scroll', onTop, { passive: true });
 
   /* 메인: 배경 영상 파일이 없으면 영상 자리를 숨기고 배경 사진을 보여줌 */
