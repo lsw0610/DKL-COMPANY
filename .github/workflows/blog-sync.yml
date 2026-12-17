@@ -1,0 +1,38 @@
+name: 블로그 글 동기화 (기술자료)
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 매일 오전 6시(한국 시간)
+  workflow_dispatch:        # Actions 탭에서 직접 실행
+  push:                     # 동기화 설정을 바꿨을 때 한 번 실행
+    paths:
+      - scripts/sync_blog.py
+      - .github/workflows/blog-sync.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 테스트
+        run: python tests/test_sync_blog.py
+      - name: 블로그 새 글 가져오기
+        run: python scripts/sync_blog.py
+      - name: 바뀐 내용 저장
+        run: |
+          if git diff --quiet -- assets/data/blog.json; then echo "변경 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/blog.json
+          git commit -m "기술자료: 블로그 새 글 반영"
+          git push
