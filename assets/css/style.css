@@ -500,3 +500,18 @@ html{color-scheme:light;background:#fff}body{background:#fff}
 .biz-card .biz-more::after{content:"";position:absolute;inset:0;z-index:1}
 .biz-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,37,61,.12)}
 .biz-card:hover .biz-more{text-decoration:underline}
+
+/* v8: 사업영역 드롭다운 하위 '수행실적' + 분야별 수행실적 */
+.nav-dd-menu{min-width:190px}
+.nav-dd-menu a.sub{padding:6px 18px 10px 32px;font-size:13px;color:var(--text);position:relative;border-bottom:1px solid var(--line)}
+.nav-dd-menu a.sub:last-child{border-bottom:0}
+.nav-dd-menu a.sub::before{content:"└";position:absolute;left:18px;color:#9fb3c0}
+.fm-sub2{padding-left:18px!important;font-size:14px!important;opacity:.85}
+.ap-link{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);padding:30px 34px}
+.ap-link p{margin:0;color:var(--text)}
+.ap-table-wrap{overflow-x:auto;border-top:2px solid var(--ink,#0b253d)}
+.ap-table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.ap-table th{background:var(--bg);font-weight:700;padding:14px 16px;border-bottom:1px solid var(--line);text-align:center}
+.ap-table td{padding:16px;border-bottom:1px solid var(--line);text-align:center;color:var(--text)}
+.ap-table td.ap-name{text-align:left;color:var(--ink,#0b253d);font-weight:600}
+.ap-table tr.ap-empty td{color:#9fb3c0}.ap-table tr.ap-empty td.ap-name{color:#9fb3c0;font-weight:500}
