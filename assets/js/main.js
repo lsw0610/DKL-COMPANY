@@ -148,7 +148,7 @@
 // 기술자료: 블로그에서 자동으로 가져온 글(assets/data/blog.json)이 있으면 카드로 표시
 (() => {
   const grid = document.querySelector('.tech-grid'), chipBox = document.querySelector('.tech-chips');
-  if (!grid) return;
+  if (!grid || grid.dataset.static) return; // tech.html에 정적 목록이 이미 있으면 그대로 사용 (sync_blog.py가 생성)
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   fetch('assets/data/blog.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(posts => {
     if (!Array.isArray(posts) || !posts.length) return;
