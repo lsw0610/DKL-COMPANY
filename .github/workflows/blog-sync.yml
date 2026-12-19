@@ -1,10 +1,13 @@
 name: 블로그 글 동기화 (기술자료)
 
+# 예약 실행(schedule)은 기본 브랜치(main)에 있는 이 파일로만 돌아갑니다.
+# 홈페이지(dkleng.co.kr)는 v1217 브랜치에서 서비스되므로, main과 v1217 두 브랜치를 모두 갱신합니다.
 on:
   schedule:
     - cron: "0 21 * * *"   # 매일 오전 6시(한국 시간)
   workflow_dispatch:        # Actions 탭에서 직접 실행
   push:                     # 동기화 설정을 바꿨을 때 한 번 실행
+    branches: [main, v1217]
     paths:
       - scripts/sync_blog.py
       - .github/workflows/blog-sync.yml
@@ -19,20 +22,28 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        branch: [v1217, main]   # v1217 = 실제 홈페이지, main = 기본 브랜치
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: 테스트
         run: python tests/test_sync_blog.py
-      - name: 블로그 새 글 가져오기
+      - name: 블로그 새 글 가져오기 (blog.json, tech.html 정적 목록)
         run: python scripts/sync_blog.py
       - name: 바뀐 내용 저장
         run: |
-          if git diff --quiet -- assets/data/blog.json; then echo "변경 없음"; exit 0; fi
+          if git diff --quiet -- assets/data/blog.json tech.html; then echo "변경 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/blog.json
+          git add assets/data/blog.json tech.html
           git commit -m "기술자료: 블로그 새 글 반영"
-          git push
+          git pull --rebase origin "${{ matrix.branch }}"
+          git push origin "HEAD:${{ matrix.branch }}"

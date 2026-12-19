@@ -31,5 +31,27 @@ class T(unittest.TestCase):
     def test_no_filter_takes_all(self):
         self.assertEqual(len(sb.parse(NAVER, {"source": "n", "categories": []})), 2)
 
+    def test_render_static_html_and_jsonld(self):
+        import json, re, tempfile
+        posts = sb.parse(NAVER, {"source": "네이버 블로그", "categories": ["점검사례"]})
+        posts[0]["title"] = "옹벽 <점검> & 사례"
+        out = sb.render(posts)
+        self.assertIn('id="post-223000000001"', out)
+        self.assertIn('href="https://blog.naver.com/lsw1301/223000000001"', out)
+        self.assertIn('<time datetime="2024-12-10">2024.12.10</time>', out)
+        self.assertIn("옹벽 &lt;점검&gt; &amp; 사례", out)
+        ld = json.loads(re.search(r'application/ld\+json">(.*?)</script>', out, re.S).group(1))
+        self.assertEqual(ld["@type"], "Blog")
+        self.assertEqual(ld["blogPost"][0]["@type"], "BlogPosting")
+        self.assertEqual(ld["blogPost"][0]["datePublished"], "2024-12-10T09:00:00+09:00")
+        with tempfile.NamedTemporaryFile("w+", suffix=".html", delete=False, encoding="utf-8") as f:
+            f.write("<main>앞 " + sb.START + "옛 목록" + sb.END + " 뒤</main>")
+        self.assertTrue(sb.update_tech(posts, f.name))
+        page = open(f.name, encoding="utf-8").read()
+        self.assertTrue(page.startswith("<main>앞 ") and page.endswith(" 뒤</main>"))
+        self.assertNotIn("옛 목록", page)
+        self.assertFalse(sb.update_tech(posts, f.name))  # 두 번째는 변경 없음
+        os.remove(f.name)
+
 if __name__ == "__main__":
     unittest.main()
