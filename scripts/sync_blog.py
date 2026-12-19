@@ -4,6 +4,12 @@
 - 네이버 블로그: https://rss.blog.naver.com/<아이디>.xml  (RSS 2.0)
 - 구글 블로그(Blogger): https://<주소>.blogspot.com/feeds/posts/default  (Atom)
 피드 목록과 가져올 카테고리는 FEEDS 에서 정합니다. 표준 라이브러리만 씁니다.
+
+글 목록은 tech.html 의 <!-- BLOG:START --> ~ <!-- BLOG:END --> 사이에도 정적 HTML과
+구조화 데이터(schema.org Blog/BlogPosting)로 넣습니다. 그래야 자바스크립트를 실행하지 않는
+검색엔진·AI 검색도 글 제목·날짜·요약·원문 링크를 읽을 수 있습니다.
+  python scripts/sync_blog.py            # 피드 읽기 + blog.json + tech.html 갱신
+  python scripts/sync_blog.py --render   # 네트워크 없이 blog.json 으로 tech.html 만 갱신
 """
 import html, json, os, re, sys, urllib.request
 import xml.etree.ElementTree as ET
@@ -17,7 +23,13 @@ FEEDS = [
     # 구글 블로그를 추가하려면 아래 형식으로 넣으세요. categories 가 비어 있으면 모든 글을 가져옵니다.
     # {"source": "구글 블로그", "url": "https://주소.blogspot.com/feeds/posts/default", "categories": ["옹벽"]},
 ]
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "data", "blog.json")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+OUT = os.path.join(ROOT, "assets", "data", "blog.json")
+TECH = os.path.join(ROOT, "tech.html")
+SITE = "https://dkleng.co.kr"
+ORG = {"@type": "Organization", "name": "(주)디케이엘", "url": SITE + "/",
+       "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo.png"}}
+START, END = "<!-- BLOG:START -->", "<!-- BLOG:END -->"
 LIMIT = 30
 ATOM = "{http://www.w3.org/2005/Atom}"
 
@@ -77,7 +89,71 @@ def fetch(url):
         return r.read()
 
 
+def post_id(p):
+    m = re.search(r"(\d{6,})/?$", p["link"]) or re.search(r"/([\w-]+?)(?:\.html)?/?$", p["link"])
+    return "post-" + (m.group(1) if m else str(abs(hash(p["link"]))))
+
+
+def render(posts):
+    """tech.html 의 BLOG 구역에 넣을 정적 HTML(칩, 카드, JSON-LD)을 만듭니다."""
+    e = lambda t: html.escape(t or "", quote=True)
+    cats = list(dict.fromkeys(p["category"] for p in posts if p.get("category")))
+    chips = '<button type="button" class="tech-chip is-on" data-cat="all">전체</button>' + "".join(
+        f'<button type="button" class="tech-chip" data-cat="{e(c)}">{e(c)}</button>' for c in cats)
+    cards = []
+    for p in posts:
+        meta = " · ".join(x for x in [p.get("source")] if x)
+        date = f'<time datetime="{e(p["sort"][:10])}">{e(p["date"])}</time>' if p.get("sort") else e(p.get("date"))
+        cards.append(
+            f'<a class="tech-card" id="{post_id(p)}" data-cat="{e(p.get("category"))}" '
+            f'href="{e(p["link"])}" target="_blank" rel="noopener">'
+            f'<span class="tc-cat">{e(p.get("category") or p.get("source"))}</span>'
+            f'<h3>{e(p["title"])}</h3><p>{e(p.get("summary"))}</p>'
+            f'<div class="tc-foot"><span class="tc-date">{date}{" · " + e(meta) if meta else ""}</span>'
+            f'<span class="tc-more" aria-hidden="true">→</span></div></a>')
+    ld = {"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/tech.html#blog",
+          "name": "(주)디케이엘 기술자료", "url": SITE + "/tech.html", "inLanguage": "ko-KR",
+          "publisher": ORG, "blogPost": []}
+    for p in posts:
+        bp = {"@type": "BlogPosting", "headline": p["title"], "url": p["link"], "mainEntityOfPage": p["link"],
+              "@id": SITE + "/tech.html#" + post_id(p), "inLanguage": "ko-KR", "author": ORG, "publisher": ORG}
+        if p.get("summary"): bp["description"] = p["summary"]
+        if p.get("sort"): bp["datePublished"] = p["sort"]
+        if p.get("category"): bp["articleSection"] = p["category"]
+        ld["blogPost"].append(bp)
+    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return (f'{START}\n<div class="tech-chips" role="group" aria-label="분류">{chips}</div>\n'
+            f'<div class="tech-grid" data-static="1">{"".join(cards)}</div>\n'
+            f'<script type="application/ld+json">{ld_json}</script>\n{END}')
+
+
+def update_tech(posts, path=TECH):
+    if not posts or not os.path.exists(path):
+        return False
+    page = open(path, encoding="utf-8").read()
+    i, j = page.find(START), page.find(END)
+    if i < 0 or j < i:
+        print("[경고] tech.html 에 BLOG 표시가 없어 정적 목록을 넣지 못했습니다.", file=sys.stderr)
+        return False
+    new = page[:i] + render(posts) + page[j + len(END):]
+    if new == page:
+        return False
+    open(path, "w", encoding="utf-8").write(new)
+    print("tech.html 정적 목록 갱신")
+    return True
+
+
+def load_json():
+    try:
+        return json.load(open(OUT, encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+
+
 def main():
+    if "--render" in sys.argv:
+        update_tech(load_json())
+        return 0
     posts, ok = [], 0
     for feed in FEEDS:
         try:
@@ -100,6 +176,7 @@ def main():
         print(f"blog.json 갱신: {len(uniq[:LIMIT])}건")
     else:
         print("변경 없음")
+    update_tech(uniq[:LIMIT])
     return 0
 
 
