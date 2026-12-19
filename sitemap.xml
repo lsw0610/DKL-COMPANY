@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dkleng.co.kr/</loc></url>
-  <url><loc>https://dkleng.co.kr/about.html</loc></url>
-  <url><loc>https://dkleng.co.kr/business.html</loc></url>
-  <url><loc>https://dkleng.co.kr/safety.html</loc></url>
-  <url><loc>https://dkleng.co.kr/structure.html</loc></url>
-  <url><loc>https://dkleng.co.kr/development.html</loc></url>
-  <url><loc>https://dkleng.co.kr/survey.html</loc></url>
-  <url><loc>https://dkleng.co.kr/projects.html</loc></url>
-  <url><loc>https://dkleng.co.kr/tech.html</loc></url>
-  <url><loc>https://dkleng.co.kr/contact.html</loc></url>
+  <url><loc>https://dkleng.co.kr/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://dkleng.co.kr/business.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://dkleng.co.kr/safety.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://dkleng.co.kr/structure.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://dkleng.co.kr/survey.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://dkleng.co.kr/development.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://dkleng.co.kr/projects.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://dkleng.co.kr/tech.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://dkleng.co.kr/contact.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://dkleng.co.kr/about.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

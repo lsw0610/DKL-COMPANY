@@ -23,3 +23,7 @@
 
 ## 미리보기
 폴더에서 `python3 -m http.server` 실행 후 http://localhost:8000 접속
+
+## 검색 노출(SEO)
+
+`python3 scripts/add_seo.py` 를 저장소 루트에서 실행하면 모든 페이지에 Open Graph·트위터 카드·JSON-LD 구조화 데이터를 넣고 `sitemap.xml` 의 lastmod 를 갱신합니다. 여러 번 실행해도 결과가 같으며, build.py 로 페이지를 다시 만든 뒤에도 한 번 실행해 주세요. 회사 이메일은 넣지 않습니다.
