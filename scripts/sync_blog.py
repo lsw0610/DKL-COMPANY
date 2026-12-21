@@ -19,7 +19,7 @@ from datetime import datetime
 FEEDS = [
     {"source": "네이버 블로그", "url": "https://rss.blog.naver.com/lsw1301.xml",
      # 이 카테고리(하위 카테고리 포함)의 글만 가져옵니다.
-     "categories": ["안전진단전문기관", "시설물 법 및 지침", "점검사례", "기타"]},
+     "categories": ["구조물 안전점검", "구조검토", "측량", "개발행위"]},
     # 구글 블로그를 추가하려면 아래 형식으로 넣으세요. categories 가 비어 있으면 모든 글을 가져옵니다.
     # {"source": "구글 블로그", "url": "https://주소.blogspot.com/feeds/posts/default", "categories": ["옹벽"]},
 ]
