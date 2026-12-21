@@ -42,8 +42,8 @@ AREA = [
 ORG = {
     "@type": "ProfessionalService",
     "@id": ORG_ID,
-    "name": "주식회사 디케이엘",
-    "alternateName": ["(주)디케이엘", "디케이엘", "DKL Engineering & Consultant"],
+    "name": "DKL",
+    "alternateName": ["주식회사 디케이엘", "(주)디케이엘", "디케이엘", "DKL Engineering & Consultant"],
     "url": SITE + "/",
     "logo": SITE + "/assets/img/logo.png",
     "image": OG_IMAGE,
@@ -80,7 +80,7 @@ def build_block(fname, text):
     graph = [ORG]
     if fname == "index.html":
         graph.append({"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
-                      "name": "주식회사 디케이엘", "inLanguage": "ko-KR", "publisher": {"@id": ORG_ID}})
+                      "name": "DKL", "inLanguage": "ko-KR", "publisher": {"@id": ORG_ID}})
     page = {"@type": "AboutPage" if fname == "about.html" else
                      "ContactPage" if fname == "contact.html" else "WebPage",
             "@id": url + "#webpage", "url": url, "name": title, "description": desc,
@@ -104,7 +104,7 @@ def build_block(fname, text):
     e = lambda s: html.escape(s, quote=True)
     return "\n".join([
         START,
-        '<meta property="og:site_name" content="주식회사 디케이엘">',
+        '<meta property="og:site_name" content="DKL">',
         f'<meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">',
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{OG_IMAGE}">',
         f'<script type="application/ld+json">{ld}</script>',

@@ -27,7 +27,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "assets", "data", "blog.json")
 TECH = os.path.join(ROOT, "tech.html")
 SITE = "https://dkleng.co.kr"
-ORG = {"@type": "Organization", "name": "(주)디케이엘", "url": SITE + "/",
+ORG = {"@type": "Organization", "name": "DKL", "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo.png"}}
 START, END = "<!-- BLOG:START -->", "<!-- BLOG:END -->"
 LIMIT = 30
@@ -150,7 +150,7 @@ def render(posts):
             f'<div class="tc-foot"><span class="tc-date">{date}{" · " + e(meta) if meta else ""}</span>'
             f'<span class="tc-more" aria-hidden="true">→</span></div></a>')
     ld = {"@context": "https://schema.org", "@type": "Blog", "@id": SITE + "/tech.html#blog",
-          "name": "(주)디케이엘 기술자료", "url": SITE + "/tech.html", "inLanguage": "ko-KR",
+          "name": "DKL 기술자료", "url": SITE + "/tech.html", "inLanguage": "ko-KR",
           "publisher": ORG, "blogPost": []}
     for p in posts:
         bp = {"@type": "BlogPosting", "headline": p["title"], "url": p["link"], "mainEntityOfPage": p["link"],
