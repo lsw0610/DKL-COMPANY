@@ -57,13 +57,17 @@ class T(unittest.TestCase):
         self.assertEqual(sb.area_of({"title": "옹벽 점검", "category": "점검사례"}), "safety")
         self.assertEqual(sb.area_of({"title": "개발행위허가 절차 정리", "category": "기타"}), "development")
         self.assertEqual(sb.area_of({"title": "현황 측량이란", "category": ""}), "survey")
-        self.assertEqual(sb.area_of({"title": "옹벽 구조검토 사례", "category": "점검사례"}), "structure")
+        self.assertEqual(sb.area_of({"title": "옹벽 구조검토 사례", "category": "점검사례"}), "safety")  # 카테고리 우선
+        self.assertEqual(sb.area_of({"title": "옹벽 구조검토 사례", "category": "기타"}), "structure")
+        self.assertEqual(sb.area_of({"title": "x", "category": "법"}), "safety")
+        self.assertEqual(sb.area_of({"title": "x", "category": "측량"}), "survey")
         self.assertEqual(sb.area_of({"title": "x", "category": "점검사례", "area": "survey"}), "survey")
         out = sb.render([{"title": "옹벽", "link": "https://blog.naver.com/lsw1301/223000000009", "category": "점검사례"}])
         for a, n in sb.AREAS:
             self.assertIn(f'data-area="{a}"', out)
             self.assertIn(n, out)
         self.assertIn('class="tech-empty" hidden', out)
+        self.assertIn('data-area="safety" data-cat="법"', sb.render([]))  # 글이 없어도 폴더·분류 표시
 
 if __name__ == "__main__":
     unittest.main()

@@ -136,7 +136,8 @@
   window.addEventListener('resize', all); window.addEventListener('load', all); all();
 })();
 
-// 기술자료 폴더(사업영역) + 분류 필터. 주소 끝 #safety·#structure·#survey·#development 로 폴더를 바로 엽니다.
+// 기술자료 폴더(사업영역) + 분류 필터.
+// 주소 끝 #safety·#structure·#survey·#development 로 폴더를, 메뉴의 tech.html?cat=법 처럼 분류(또는 폴더 이름)를 바로 엽니다.
 const techFilter = () => {
   const folders = [...document.querySelectorAll('.tech-folder')], chips = [...document.querySelectorAll('.tech-chip')];
   const empty = document.querySelector('.tech-empty');
@@ -148,23 +149,28 @@ const techFilter = () => {
       card.hidden = !((area === 'all' || card.dataset.area === area) && (cat === 'all' || card.dataset.cat === cat));
       if (!card.hidden) shown++;
     });
-    // 선택한 폴더에 있는 분류만 보여 줌
-    chips.forEach(c => { c.hidden = c.dataset.cat !== 'all' && area !== 'all' &&
-      !document.querySelector(`.tech-card[data-area="${area}"][data-cat="${CSS.escape(c.dataset.cat)}"]`); });
+    chips.forEach(c => { c.hidden = c.dataset.cat !== 'all' && area !== 'all' && c.dataset.area !== area; }); // 고른 폴더의 분류만
     if (empty) empty.hidden = shown > 0;
   };
   const pick = (list, el) => list.forEach(x => { x.classList.toggle('is-on', x === el); if (x.matches('.tech-folder')) x.setAttribute('aria-pressed', x === el); });
   folders.forEach(f => f.onclick = () => { pick(folders, f); pick(chips, chips[0]); apply();
-    history.replaceState(null, '', f.dataset.area === 'all' ? location.pathname : '#' + f.dataset.area); });
+    history.replaceState(null, '', f.dataset.area === 'all' ? location.pathname : location.pathname + '#' + f.dataset.area); });
   chips.forEach(c => c.onclick = () => { pick(chips, c); apply(); });
-  const fromHash = () => { const f = folders.find(x => x.dataset.area === location.hash.slice(1)); if (f) { pick(folders, f); pick(chips, chips[0]); } apply(); };
-  window.onhashchange = fromHash; fromHash();
+  const open = () => {
+    const want = new URLSearchParams(location.search).get('cat'), hash = location.hash.slice(1);
+    const f = folders.find(x => x.dataset.area === hash || (want && x.querySelector('span')?.textContent === want));
+    const c = want && chips.find(x => x.dataset.cat === want);
+    if (c) { pick(folders, folders.find(x => x.dataset.area === c.dataset.area) || folders[0]); pick(chips, c); }
+    else if (f) { pick(folders, f); pick(chips, chips[0]); }
+    apply();
+  };
+  window.onhashchange = open; open();
 };
 techFilter();
 
 // 기술자료: 블로그에서 자동으로 가져온 글(assets/data/blog.json)이 있으면 카드로 표시
 (() => {
-  const grid = document.querySelector('.tech-grid'), chipBox = document.querySelector('.tech-chips');
+  const grid = document.querySelector('.tech-grid');
   if (!grid || grid.dataset.static) return; // tech.html에 정적 목록이 이미 있으면 그대로 사용 (sync_blog.py가 생성)
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   fetch('assets/data/blog.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(posts => {
@@ -177,11 +183,6 @@ techFilter();
     }));
     const box = document.querySelector('.tech-folders');
     if (box) box.querySelectorAll('.tech-folder').forEach(f => { const n = f.dataset.area === 'all' ? posts.length : posts.filter(p => p.area === f.dataset.area).length; const em = f.querySelector('em'); if (em) em.textContent = n; });
-    if (chipBox) {
-      const cats = [...new Set(posts.map(p => p.category).filter(Boolean))];
-      const mk = (cat, label, on) => { const b = el('button', 'tech-chip' + (on ? ' is-on' : ''), label); b.type = 'button'; b.dataset.cat = cat; return b; };
-      chipBox.replaceChildren(mk('all', '전체', true), ...cats.map(c => mk(c, c)));
-    }
-    techFilter();
+    techFilter(); // 분류 칩은 tech.html 정적 목록(sync_blog.py)에 있는 것을 그대로 씀
   }).catch(() => {});
 })();
