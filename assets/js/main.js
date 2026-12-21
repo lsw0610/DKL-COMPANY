@@ -188,3 +188,12 @@ techFilter();
     techFilter(); // 분류 칩은 tech.html 정적 목록(sync_blog.py)에 있는 것을 그대로 씀
   }).catch(() => {});
 })();
+
+// 메뉴의 + 버튼: 하위 메뉴(법·지침·점검사례) 펼치기/접기
+document.querySelectorAll('.sub-toggle').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  const list = document.getElementById(b.getAttribute('aria-controls')); if (!list) return;
+  const open = list.hidden; list.hidden = !open;
+  b.setAttribute('aria-expanded', open); b.textContent = open ? '−' : '+';
+  b.setAttribute('aria-label', '구조물 안전점검 하위 메뉴 ' + (open ? '접기' : '펼치기'));
+}));
