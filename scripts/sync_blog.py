@@ -126,17 +126,16 @@ def render(posts):
     count = {a: 0 for a, _ in AREAS}
     for p in posts:
         count[area_of(p)] += 1
-    folders = (f'<button type="button" class="tech-folder is-on" data-area="all" aria-pressed="true">'
-               f'<span>전체</span><em>{len(posts)}</em></button>' + "".join(
-        f'<button type="button" class="tech-folder" id="{a}" data-area="{a}" aria-pressed="false">'
-        f'<span>{e(n)}</span><em>{count[a]}</em></button>' for a, n in AREAS))
+    folders = "".join(
+        f'<button type="button" class="tech-folder{" is-on" if i == 0 else ""}" id="{a}" data-area="{a}" aria-pressed="{"true" if i == 0 else "false"}">'
+        f'<span>{e(n)}</span><em>{count[a]}</em></button>' for i, (a, n) in enumerate(AREAS))
     names = {n for _, n in AREAS}
     cats = [(a, c) for a, cs in SUBCATS.items() for c in cs]
     for p in posts:
         c = p.get("category")
         if c and c not in names and c not in [x for _, x in cats]:
             cats.append((area_of(p), c))
-    chips = '<button type="button" class="tech-chip is-on" data-cat="all">전체</button>' + "".join(
+    chips = "".join(
         f'<button type="button" class="tech-chip" data-area="{a}" data-cat="{e(c)}">{e(c)}</button>' for a, c in cats)
     cards = []
     for p in posts:

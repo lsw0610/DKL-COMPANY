@@ -594,7 +594,7 @@ a.tech-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #0b26431a}
 @media(max-width:1000px){.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.tech-grid{grid-template-columns:1fr}}
 /* 기술자료 폴더(사업영역별) */
-.tech-folders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tech-folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
 .tech-folder{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:0 6px 6px 6px;background:#fff;padding:16px 16px 14px 44px;font:700 15px inherit;font-family:inherit;color:var(--ink,#0b253d);cursor:pointer;min-height:56px;text-align:left}
 .tech-folder::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:13px;margin-top:-5px;background:#c9d6df;border-radius:1px 3px 3px 3px}
 .tech-folder::after{content:"";position:absolute;left:16px;top:50%;width:8px;height:4px;margin-top:-8px;background:#c9d6df;border-radius:2px 2px 0 0}
@@ -605,7 +605,7 @@ a.tech-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #0b26431a}
 .tech-folder.is-on::before,.tech-folder.is-on::after{background:#f4b400}
 .tech-folder.is-on em{background:#ffffff26;color:#fff}
 .tech-empty{border:1px dashed var(--line);background:var(--bg);padding:48px 20px;text-align:center;color:var(--text);margin:0}
-@media(max-width:900px){.tech-folders{grid-template-columns:repeat(2,minmax(0,1fr))}.tech-folder[data-area="all"]{grid-column:1/-1}}
+@media(max-width:900px){.tech-folders{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* v14: 메인 사업영역 사진 타일 */
 .area-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -651,3 +651,6 @@ body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta{visi
 .sub-list{display:flex;flex-direction:column}
 .fm-list .sub-toggle{background:transparent;border-color:#ffffff44;color:#fff;margin-right:0}
 .fm-list .sub-toggle:hover,.fm-list .sub-toggle[aria-expanded="true"]{border-color:#fff;color:#fff}
+/* 기술자료 메뉴: 구조물 안전점검은 링크가 아니라 + 버튼으로만 펼칩니다 */
+.sub-row .sub-label{flex:1;min-width:0;display:flex;align-items:center;padding:9px 20px;font-size:15px;font-weight:500;color:var(--ink,#0b253d)}
+.fm-list .sub-label{flex:1;min-width:0;color:#b9cfdc;padding:8px 0 8px 16px;font-size:15px}
