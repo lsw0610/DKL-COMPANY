@@ -136,39 +136,54 @@
   window.addEventListener('resize', all); window.addEventListener('load', all); all();
 })();
 
-// 기술자료 분류 필터
-(() => {
-  const chips = document.querySelectorAll('.tech-chip');
-  chips.forEach(c => c.addEventListener('click', () => {
-    chips.forEach(x => x.classList.toggle('is-on', x === c));
-    document.querySelectorAll('.tech-card').forEach(card => { card.hidden = !(c.dataset.cat === 'all' || card.dataset.cat === c.dataset.cat); });
-  }));
-  // 메뉴에서 tech.html?cat=분류 로 들어오면 해당 분류를 바로 고릅니다.
-  const want = new URLSearchParams(location.search).get('cat');
-  const hit = [...chips].find(c => c.dataset.cat === want);
-  if (hit) hit.click();
-})();
+// 기술자료 폴더(사업영역) + 분류 필터.
+// 주소 끝 #safety·#structure·#survey·#development 로 폴더를, 메뉴의 tech.html?cat=법 처럼 분류(또는 폴더 이름)를 바로 엽니다.
+const techFilter = () => {
+  const folders = [...document.querySelectorAll('.tech-folder')], chips = [...document.querySelectorAll('.tech-chip')];
+  const empty = document.querySelector('.tech-empty');
+  const cur = (list, key) => (list.find(x => x.classList.contains('is-on')) || {}).dataset?.[key] || 'all';
+  const apply = () => {
+    const area = cur(folders, 'area'), cat = cur(chips, 'cat');
+    let shown = 0;
+    document.querySelectorAll('.tech-card').forEach(card => {
+      card.hidden = !((area === 'all' || card.dataset.area === area) && (cat === 'all' || card.dataset.cat === cat));
+      if (!card.hidden) shown++;
+    });
+    chips.forEach(c => { c.hidden = c.dataset.cat !== 'all' && area !== 'all' && c.dataset.area !== area; }); // 고른 폴더의 분류만
+    if (empty) empty.hidden = shown > 0;
+  };
+  const pick = (list, el) => list.forEach(x => { x.classList.toggle('is-on', x === el); if (x.matches('.tech-folder')) x.setAttribute('aria-pressed', x === el); });
+  folders.forEach(f => f.onclick = () => { pick(folders, f); pick(chips, chips[0]); apply();
+    history.replaceState(null, '', f.dataset.area === 'all' ? location.pathname : location.pathname + '#' + f.dataset.area); });
+  chips.forEach(c => c.onclick = () => { pick(chips, c); apply(); });
+  const open = () => {
+    const want = new URLSearchParams(location.search).get('cat'), hash = location.hash.slice(1);
+    const byHash = folders.find(x => x.dataset.area === hash);
+    const f = byHash || (want && folders.find(x => x.querySelector('span')?.textContent === want));
+    const c = !byHash && want && chips.find(x => x.dataset.cat === want);
+    if (c) { pick(folders, folders.find(x => x.dataset.area === c.dataset.area) || folders[0]); pick(chips, c); }
+    else if (f) { pick(folders, f); pick(chips, chips[0]); }
+    apply();
+  };
+  window.onhashchange = open; open();
+};
+techFilter();
 
 // 기술자료: 블로그에서 자동으로 가져온 글(assets/data/blog.json)이 있으면 카드로 표시
 (() => {
-  const grid = document.querySelector('.tech-grid'), chipBox = document.querySelector('.tech-chips');
+  const grid = document.querySelector('.tech-grid');
   if (!grid || grid.dataset.static) return; // tech.html에 정적 목록이 이미 있으면 그대로 사용 (sync_blog.py가 생성)
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   fetch('assets/data/blog.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(posts => {
     if (!Array.isArray(posts) || !posts.length) return;
     grid.replaceChildren(...posts.filter(p => /^https:\/\//.test(p.link || '')).map(p => {
-      const a = el('a', 'tech-card'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; a.dataset.cat = p.category || '';
+      const a = el('a', 'tech-card'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; a.dataset.cat = p.category || ''; a.dataset.area = p.area || 'safety';
       a.append(el('span', 'tc-cat', p.category || p.source || ''), el('h3', '', p.title), el('p', '', p.summary || ''));
       const f = el('div', 'tc-foot'); f.append(el('span', 'tc-date', [p.date, p.source].filter(Boolean).join(' · ')), el('span', 'tc-more', '→'));
       a.append(f); return a;
     }));
-    if (!chipBox) return;
-    const cats = [...new Set(posts.map(p => p.category).filter(Boolean))];
-    const mk = (cat, label, on) => { const b = el('button', 'tech-chip' + (on ? ' is-on' : ''), label); b.type = 'button'; b.dataset.cat = cat; return b; };
-    chipBox.replaceChildren(mk('all', '전체', true), ...cats.map(c => mk(c, c)));
-    chipBox.querySelectorAll('.tech-chip').forEach(c => c.addEventListener('click', () => {
-      chipBox.querySelectorAll('.tech-chip').forEach(x => x.classList.toggle('is-on', x === c));
-      grid.querySelectorAll('.tech-card').forEach(card => { card.hidden = !(c.dataset.cat === 'all' || card.dataset.cat === c.dataset.cat); });
-    }));
+    const box = document.querySelector('.tech-folders');
+    if (box) box.querySelectorAll('.tech-folder').forEach(f => { const n = f.dataset.area === 'all' ? posts.length : posts.filter(p => p.area === f.dataset.area).length; const em = f.querySelector('em'); if (em) em.textContent = n; });
+    techFilter(); // 분류 칩은 tech.html 정적 목록(sync_blog.py)에 있는 것을 그대로 씀
   }).catch(() => {});
 })();
