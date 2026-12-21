@@ -642,3 +642,12 @@ body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta{visi
 .law-source p{margin:4px 0;font-size:14px;color:var(--text)}
 .law-source a{color:var(--blue);font-weight:700}
 .tech-pinned{margin-top:18px}
+/* 기술자료 메뉴: 구조물 안전점검 옆 + 를 누르면 법·지침·점검사례 펼침 */
+.sub-row{display:flex;align-items:center}
+.sub-row>a{flex:1;min-width:0}
+.sub-toggle{flex:none;width:30px;height:30px;margin-right:12px;border:1px solid #c9d6df;border-radius:50%;background:#fff;color:var(--ink,#0b253d);font:400 18px/1 inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.sub-toggle:hover,.sub-toggle[aria-expanded="true"]{border-color:var(--blue);color:var(--blue)}
+.sub-list[hidden]{display:none}
+.sub-list{display:flex;flex-direction:column}
+.fm-list .sub-toggle{background:transparent;border-color:#ffffff44;color:#fff;margin-right:0}
+.fm-list .sub-toggle:hover,.fm-list .sub-toggle[aria-expanded="true"]{border-color:#fff;color:#fff}
