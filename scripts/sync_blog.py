@@ -19,7 +19,7 @@ from datetime import datetime
 FEEDS = [
     {"source": "네이버 블로그", "url": "https://rss.blog.naver.com/lsw1301.xml",
      # 이 카테고리(하위 카테고리 포함)의 글만 가져옵니다.
-     "categories": ["구조물 안전점검", "구조검토", "측량", "개발행위"]},
+     "categories": ["구조물 안전점검", "법", "지침", "점검사례", "구조검토", "측량", "개발행위"]},
     # 구글 블로그를 추가하려면 아래 형식으로 넣으세요. categories 가 비어 있으면 모든 글을 가져옵니다.
     # {"source": "구글 블로그", "url": "https://주소.blogspot.com/feeds/posts/default", "categories": ["옹벽"]},
 ]
@@ -31,6 +31,19 @@ ORG = {"@type": "Organization", "name": "DKL", "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo.png"}}
 START, END = "<!-- BLOG:START -->", "<!-- BLOG:END -->"
 LIMIT = 30
+
+# 기술자료 폴더(사업영역). 글마다 하나의 폴더에 넣습니다. (폴더id, 이름)
+AREAS = [("safety", "구조물 안전점검"), ("structure", "구조검토"), ("survey", "측량"), ("development", "개발행위")]
+# 블로그 카테고리로 폴더를 정합니다. 구조물 안전점검 아래 하위 카테고리(법·지침·점검사례)도 안전점검 폴더.
+CATEGORY_AREA = {"구조물 안전점검": "safety", "법": "safety", "지침": "safety", "점검사례": "safety",
+                 "안전진단전문기관": "safety", "시설물 법 및 지침": "safety",
+                 "구조검토": "structure", "측량": "survey", "개발행위": "development"}
+# 폴더 안에 항상 보여 줄 분류 칩(글이 없어도 표시).
+SUBCATS = {"safety": ["법", "지침", "점검사례"]}
+# 카테고리로 정해지지 않으면 제목 낱말로 정합니다(위에서부터 먼저 맞는 것). 그래도 없으면 구조물 안전점검.
+AREA_KEYWORDS = [("development", ["개발행위", "토지형질", "형질변경"]),
+                 ("survey", ["측량"]),
+                 ("structure", ["구조검토", "구조계산"])]
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
@@ -89,6 +102,19 @@ def fetch(url):
         return r.read()
 
 
+def area_of(p):
+    """글이 들어갈 기술자료 폴더 id."""
+    if p.get("area") in dict(AREAS):
+        return p["area"]
+    if p.get("category") in CATEGORY_AREA:
+        return CATEGORY_AREA[p["category"]]
+    title = p.get("title") or ""
+    for area, words in AREA_KEYWORDS:
+        if any(w in title for w in words):
+            return area
+    return "safety"
+
+
 def post_id(p):
     m = re.search(r"(\d{6,})/?$", p["link"]) or re.search(r"/([\w-]+?)(?:\.html)?/?$", p["link"])
     return "post-" + (m.group(1) if m else str(abs(hash(p["link"]))))
@@ -97,15 +123,27 @@ def post_id(p):
 def render(posts):
     """tech.html 의 BLOG 구역에 넣을 정적 HTML(칩, 카드, JSON-LD)을 만듭니다."""
     e = lambda t: html.escape(t or "", quote=True)
-    cats = list(dict.fromkeys(p["category"] for p in posts if p.get("category")))
+    count = {a: 0 for a, _ in AREAS}
+    for p in posts:
+        count[area_of(p)] += 1
+    folders = (f'<button type="button" class="tech-folder is-on" data-area="all" aria-pressed="true">'
+               f'<span>전체</span><em>{len(posts)}</em></button>' + "".join(
+        f'<button type="button" class="tech-folder" id="{a}" data-area="{a}" aria-pressed="false">'
+        f'<span>{e(n)}</span><em>{count[a]}</em></button>' for a, n in AREAS))
+    names = {n for _, n in AREAS}
+    cats = [(a, c) for a, cs in SUBCATS.items() for c in cs]
+    for p in posts:
+        c = p.get("category")
+        if c and c not in names and c not in [x for _, x in cats]:
+            cats.append((area_of(p), c))
     chips = '<button type="button" class="tech-chip is-on" data-cat="all">전체</button>' + "".join(
-        f'<button type="button" class="tech-chip" data-cat="{e(c)}">{e(c)}</button>' for c in cats)
+        f'<button type="button" class="tech-chip" data-area="{a}" data-cat="{e(c)}">{e(c)}</button>' for a, c in cats)
     cards = []
     for p in posts:
         meta = " · ".join(x for x in [p.get("source")] if x)
         date = f'<time datetime="{e(p["sort"][:10])}">{e(p["date"])}</time>' if p.get("sort") else e(p.get("date"))
         cards.append(
-            f'<a class="tech-card" id="{post_id(p)}" data-cat="{e(p.get("category"))}" '
+            f'<a class="tech-card" id="{post_id(p)}" data-area="{area_of(p)}" data-cat="{e(p.get("category"))}" '
             f'href="{e(p["link"])}" target="_blank" rel="noopener">'
             f'<span class="tc-cat">{e(p.get("category") or p.get("source"))}</span>'
             f'<h3>{e(p["title"])}</h3><p>{e(p.get("summary"))}</p>'
@@ -119,16 +157,18 @@ def render(posts):
               "@id": SITE + "/tech.html#" + post_id(p), "inLanguage": "ko-KR", "author": ORG, "publisher": ORG}
         if p.get("summary"): bp["description"] = p["summary"]
         if p.get("sort"): bp["datePublished"] = p["sort"]
-        if p.get("category"): bp["articleSection"] = p["category"]
+        bp["articleSection"] = dict(AREAS)[area_of(p)] + (" > " + p["category"] if p.get("category") else "")
         ld["blogPost"].append(bp)
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return (f'{START}\n<div class="tech-chips" role="group" aria-label="분류">{chips}</div>\n'
+    return (f'{START}\n<div class="tech-folders" role="group" aria-label="자료 폴더">{folders}</div>\n'
+            f'<div class="tech-chips" role="group" aria-label="분류">{chips}</div>\n'
             f'<div class="tech-grid" data-static="1">{"".join(cards)}</div>\n'
+            f'<p class="tech-empty" hidden>이 폴더의 자료는 준비 중입니다. 곧 정리해 올려 드리겠습니다.</p>\n'
             f'<script type="application/ld+json">{ld_json}</script>\n{END}')
 
 
 def update_tech(posts, path=TECH):
-    if not posts or not os.path.exists(path):
+    if not os.path.exists(path):
         return False
     page = open(path, encoding="utf-8").read()
     i, j = page.find(START), page.find(END)
@@ -168,6 +208,8 @@ def main():
     for p in sorted(posts, key=lambda p: p["sort"], reverse=True):
         if p["link"] not in seen:
             seen.add(p["link"]); uniq.append(p)
+    for p in uniq:
+        p["area"] = area_of(p)
     data = json.dumps(uniq[:LIMIT], ensure_ascii=False, indent=1) + "\n"
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
     if data != old:
