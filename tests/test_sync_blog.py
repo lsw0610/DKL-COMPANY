@@ -53,5 +53,17 @@ class T(unittest.TestCase):
         self.assertFalse(sb.update_tech(posts, f.name))  # 두 번째는 변경 없음
         os.remove(f.name)
 
+    def test_area_folders(self):
+        self.assertEqual(sb.area_of({"title": "옹벽 점검", "category": "점검사례"}), "safety")
+        self.assertEqual(sb.area_of({"title": "개발행위허가 절차 정리", "category": "기타"}), "development")
+        self.assertEqual(sb.area_of({"title": "현황 측량이란", "category": ""}), "survey")
+        self.assertEqual(sb.area_of({"title": "옹벽 구조검토 사례", "category": "점검사례"}), "structure")
+        self.assertEqual(sb.area_of({"title": "x", "category": "점검사례", "area": "survey"}), "survey")
+        out = sb.render([{"title": "옹벽", "link": "https://blog.naver.com/lsw1301/223000000009", "category": "점검사례"}])
+        for a, n in sb.AREAS:
+            self.assertIn(f'data-area="{a}"', out)
+            self.assertIn(n, out)
+        self.assertIn('class="tech-empty" hidden', out)
+
 if __name__ == "__main__":
     unittest.main()
