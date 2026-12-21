@@ -141,6 +141,7 @@
 const techFilter = () => {
   const folders = [...document.querySelectorAll('.tech-folder')], chips = [...document.querySelectorAll('.tech-chip')];
   const empty = document.querySelector('.tech-empty');
+  // 고른 분류가 없으면(칩이 모두 꺼져 있으면) 폴더 전체를 보여 줍니다. 전체 버튼은 없습니다.
   const cur = (list, key) => (list.find(x => x.classList.contains('is-on')) || {}).dataset?.[key] || 'all';
   const apply = () => {
     const area = cur(folders, 'area'), cat = cur(chips, 'cat');
@@ -149,20 +150,20 @@ const techFilter = () => {
       card.hidden = !((area === 'all' || card.dataset.area === area) && (cat === 'all' || card.dataset.cat === cat));
       if (!card.hidden) shown++;
     });
-    chips.forEach(c => { c.hidden = c.dataset.cat !== 'all' && area !== 'all' && c.dataset.area !== area; }); // 고른 폴더의 분류만
+    chips.forEach(c => { c.hidden = area !== 'all' && c.dataset.area !== area; }); // 고른 폴더의 분류만
     if (empty) empty.hidden = shown > 0;
   };
   const pick = (list, el) => list.forEach(x => { x.classList.toggle('is-on', x === el); if (x.matches('.tech-folder')) x.setAttribute('aria-pressed', x === el); });
-  folders.forEach(f => f.onclick = () => { pick(folders, f); pick(chips, chips[0]); apply();
-    history.replaceState(null, '', f.dataset.area === 'all' ? location.pathname : location.pathname + '#' + f.dataset.area); });
-  chips.forEach(c => c.onclick = () => { pick(chips, c); apply(); });
+  folders.forEach(f => f.onclick = () => { pick(folders, f); pick(chips, null); apply();
+    history.replaceState(null, '', location.pathname + '#' + f.dataset.area); });
+  chips.forEach(c => c.onclick = () => { pick(chips, c.classList.contains('is-on') ? null : c); apply(); }); // 다시 누르면 폴더 전체
   const open = () => {
     const want = new URLSearchParams(location.search).get('cat'), hash = location.hash.slice(1);
     const byHash = folders.find(x => x.dataset.area === hash);
-    const f = byHash || (want && folders.find(x => x.querySelector('span')?.textContent === want));
     const c = !byHash && want && chips.find(x => x.dataset.cat === want);
-    if (c) { pick(folders, folders.find(x => x.dataset.area === c.dataset.area) || folders[0]); pick(chips, c); }
-    else if (f) { pick(folders, f); pick(chips, chips[0]); }
+    const f = c ? folders.find(x => x.dataset.area === c.dataset.area) : (byHash || (want && folders.find(x => x.querySelector('span')?.textContent === want)) || folders[0]);
+    if (f) pick(folders, f);
+    pick(chips, c || null);
     apply();
   };
   window.onhashchange = open; open();

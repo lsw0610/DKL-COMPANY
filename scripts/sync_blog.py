@@ -19,7 +19,7 @@ from datetime import datetime
 FEEDS = [
     {"source": "네이버 블로그", "url": "https://rss.blog.naver.com/lsw1301.xml",
      # 이 카테고리(하위 카테고리 포함)의 글만 가져옵니다.
-     "categories": ["구조물 안전점검", "법", "지침", "점검사례", "구조검토", "측량", "개발행위"]},
+     "categories": ["구조물 안전점검", "법", "지침", "구조검토", "측량", "개발행위"]},
     # 구글 블로그를 추가하려면 아래 형식으로 넣으세요. categories 가 비어 있으면 모든 글을 가져옵니다.
     # {"source": "구글 블로그", "url": "https://주소.blogspot.com/feeds/posts/default", "categories": ["옹벽"]},
 ]
@@ -39,7 +39,7 @@ CATEGORY_AREA = {"구조물 안전점검": "safety", "법": "safety", "지침": 
                  "안전진단전문기관": "safety", "시설물 법 및 지침": "safety",
                  "구조검토": "structure", "측량": "survey", "개발행위": "development"}
 # 폴더 안에 항상 보여 줄 분류 칩(글이 없어도 표시).
-SUBCATS = {"safety": ["법", "지침", "점검사례"]}
+SUBCATS = {"safety": ["법", "지침"]}
 # 카테고리로 정해지지 않으면 제목 낱말로 정합니다(위에서부터 먼저 맞는 것). 그래도 없으면 구조물 안전점검.
 AREA_KEYWORDS = [("development", ["개발행위", "토지형질", "형질변경"]),
                  ("survey", ["측량"]),
@@ -126,17 +126,16 @@ def render(posts):
     count = {a: 0 for a, _ in AREAS}
     for p in posts:
         count[area_of(p)] += 1
-    folders = (f'<button type="button" class="tech-folder is-on" data-area="all" aria-pressed="true">'
-               f'<span>전체</span><em>{len(posts)}</em></button>' + "".join(
-        f'<button type="button" class="tech-folder" id="{a}" data-area="{a}" aria-pressed="false">'
-        f'<span>{e(n)}</span><em>{count[a]}</em></button>' for a, n in AREAS))
+    folders = "".join(
+        f'<button type="button" class="tech-folder{" is-on" if i == 0 else ""}" id="{a}" data-area="{a}" aria-pressed="{"true" if i == 0 else "false"}">'
+        f'<span>{e(n)}</span><em>{count[a]}</em></button>' for i, (a, n) in enumerate(AREAS))
     names = {n for _, n in AREAS}
     cats = [(a, c) for a, cs in SUBCATS.items() for c in cs]
     for p in posts:
         c = p.get("category")
         if c and c not in names and c not in [x for _, x in cats]:
             cats.append((area_of(p), c))
-    chips = '<button type="button" class="tech-chip is-on" data-cat="all">전체</button>' + "".join(
+    chips = "".join(
         f'<button type="button" class="tech-chip" data-area="{a}" data-cat="{e(c)}">{e(c)}</button>' for a, c in cats)
     cards = []
     for p in posts:
