@@ -593,6 +593,19 @@ a.tech-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #0b26431a}
 .tech-card.is-soon .tc-more{opacity:.3}
 @media(max-width:1000px){.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.tech-grid{grid-template-columns:1fr}}
+/* 기술자료 폴더(사업영역별) */
+.tech-folders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tech-folder{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:0 6px 6px 6px;background:#fff;padding:16px 16px 14px 44px;font:700 15px inherit;font-family:inherit;color:var(--ink,#0b253d);cursor:pointer;min-height:56px;text-align:left}
+.tech-folder::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:13px;margin-top:-5px;background:#c9d6df;border-radius:1px 3px 3px 3px}
+.tech-folder::after{content:"";position:absolute;left:16px;top:50%;width:8px;height:4px;margin-top:-8px;background:#c9d6df;border-radius:2px 2px 0 0}
+.tech-folder em{font-style:normal;font-size:12px;font-weight:700;color:#7b8f9c;background:var(--bg);padding:2px 8px;border-radius:10px}
+.tech-folder:hover{border-color:var(--blue);color:var(--blue)}
+.tech-folder:hover::before,.tech-folder:hover::after{background:var(--blue)}
+.tech-folder.is-on{background:var(--ink,#0b253d);border-color:var(--ink,#0b253d);color:#fff}
+.tech-folder.is-on::before,.tech-folder.is-on::after{background:#f4b400}
+.tech-folder.is-on em{background:#ffffff26;color:#fff}
+.tech-empty{border:1px dashed var(--line);background:var(--bg);padding:48px 20px;text-align:center;color:var(--text);margin:0}
+@media(max-width:900px){.tech-folders{grid-template-columns:repeat(2,minmax(0,1fr))}.tech-folder[data-area="all"]{grid-column:1/-1}}
 
 /* v14: 메인 사업영역 사진 타일 */
 .area-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
