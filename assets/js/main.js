@@ -143,6 +143,10 @@
     chips.forEach(x => x.classList.toggle('is-on', x === c));
     document.querySelectorAll('.tech-card').forEach(card => { card.hidden = !(c.dataset.cat === 'all' || card.dataset.cat === c.dataset.cat); });
   }));
+  // 메뉴에서 tech.html?cat=분류 로 들어오면 해당 분류를 바로 고릅니다.
+  const want = new URLSearchParams(location.search).get('cat');
+  const hit = [...chips].find(c => c.dataset.cat === want);
+  if (hit) hit.click();
 })();
 
 // 기술자료: 블로그에서 자동으로 가져온 글(assets/data/blog.json)이 있으면 카드로 표시

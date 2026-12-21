@@ -611,3 +611,7 @@ a.tech-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #0b26431a}
 @media(max-width:560px){.area-tiles{grid-template-columns:1fr}}
 /* v15: 메인 동영상 위(투명 헤더)에서는 상담 문의 숨김 */
 body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta{visibility:hidden}
+
+/* 구조물 안전점검 하위 메뉴 (법·지침·점검사례) */
+.mega-list a.mega-sub{padding-left:28px;font-size:.92em;color:#5b6b7a}
+.fm-deep{padding-left:2.4em !important}
