@@ -158,8 +158,9 @@ const techFilter = () => {
   chips.forEach(c => c.onclick = () => { pick(chips, c); apply(); });
   const open = () => {
     const want = new URLSearchParams(location.search).get('cat'), hash = location.hash.slice(1);
-    const f = folders.find(x => x.dataset.area === hash || (want && x.querySelector('span')?.textContent === want));
-    const c = want && chips.find(x => x.dataset.cat === want);
+    const byHash = folders.find(x => x.dataset.area === hash);
+    const f = byHash || (want && folders.find(x => x.querySelector('span')?.textContent === want));
+    const c = !byHash && want && chips.find(x => x.dataset.cat === want);
     if (c) { pick(folders, folders.find(x => x.dataset.area === c.dataset.area) || folders[0]); pick(chips, c); }
     else if (f) { pick(folders, f); pick(chips, chips[0]); }
     apply();
