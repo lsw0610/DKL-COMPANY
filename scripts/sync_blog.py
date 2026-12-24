@@ -40,7 +40,7 @@ CATEGORY_AREA = {"구조물 안전점검": "safety", "법": "safety", "지침": 
                  "구조검토": "structure", "측량": "survey", "개발행위": "development"}
 # 폴더 안에 항상 보여 줄 분류 칩(글이 없어도 표시).
 SUBCATS = {"safety": ["법", "지침", "점검사례"], "structure": ["설계기준", "설계사례"],
-           "survey": ["측량기준", "측량사례"], "development": ["개발행위사례"]}
+           "survey": ["측량기준", "측량사례"], "development": ["법", "개발행위사례"]}
 # 카테고리로 정해지지 않으면 제목 낱말로 정합니다(위에서부터 먼저 맞는 것). 그래도 없으면 구조물 안전점검.
 AREA_KEYWORDS = [("development", ["개발행위", "토지형질", "형질변경"]),
                  ("survey", ["측량"]),
