@@ -645,6 +645,9 @@ body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta{visi
 .law-table th,.law-table td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
 .law-table th{background:var(--bg);color:var(--ink);font-weight:700;white-space:nowrap}
 .law-table td b{color:var(--ink)}
+.law-fig{margin:22px 0 8px}
+.law-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border:1px solid var(--line);background:#fff}
+.law-fig figcaption{font-size:13px;color:#647985;text-align:center;margin-top:8px}
 .law-source a{color:var(--blue);font-weight:700}
 .tech-pinned{margin-top:18px}
 /* 기술자료 메뉴: 구조물 안전점검 옆 + 를 누르면 법·지침·점검사례 펼침 */
