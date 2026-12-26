@@ -16,13 +16,9 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime
 
-FEEDS = [
-    {"source": "네이버 블로그", "url": "https://rss.blog.naver.com/lsw1301.xml",
-     # 이 카테고리(하위 카테고리 포함)의 글만 가져옵니다.
-     "categories": ["구조물 안전점검", "법", "지침", "점검사례", "구조검토", "설계기준", "설계사례", "측량", "측량기준", "측량사례", "개발행위", "개발행위사례"]},
-    # 구글 블로그를 추가하려면 아래 형식으로 넣으세요. categories 가 비어 있으면 모든 글을 가져옵니다.
-    # {"source": "구글 블로그", "url": "https://주소.blogspot.com/feeds/posts/default", "categories": ["옹벽"]},
-]
+# 2026-12-26: 네이버 블로그 연결을 해제했습니다. 다시 연결하려면 아래 목록에 피드를 넣으세요.
+# 예) {"source": "네이버 블로그", "url": "https://rss.blog.naver.com/아이디.xml", "categories": ["점검사례"]}
+FEEDS = []
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "assets", "data", "blog.json")
 TECH = os.path.join(ROOT, "tech.html")
@@ -39,7 +35,7 @@ CATEGORY_AREA = {"구조물 안전점검": "safety", "법": "safety", "지침": 
                  "안전진단전문기관": "safety", "시설물 법 및 지침": "safety",
                  "구조검토": "structure", "측량": "survey", "개발행위": "development"}
 # 폴더 안에 항상 보여 줄 분류 칩(글이 없어도 표시).
-SUBCATS = {"safety": ["법", "지침", "점검사례"], "structure": ["설계기준", "설계사례"],
+SUBCATS = {"safety": ["법", "지침"], "structure": ["설계기준", "설계사례"],
            "survey": ["측량기준", "측량사례"], "development": ["법", "개발행위사례"]}
 # 카테고리로 정해지지 않으면 제목 낱말로 정합니다(위에서부터 먼저 맞는 것). 그래도 없으면 구조물 안전점검.
 AREA_KEYWORDS = [("development", ["개발행위", "토지형질", "형질변경"]),
@@ -193,6 +189,12 @@ def load_json():
 def main():
     if "--render" in sys.argv:
         update_tech(load_json())
+        return 0
+    if not FEEDS:  # 연결된 블로그가 없으면 글 목록을 비웁니다.
+        if load_json():
+            open(OUT, "w", encoding="utf-8").write("[]\n")
+            print("blog.json 비움")
+        update_tech([])
         return 0
     posts, ok = [], 0
     for feed in FEEDS:
