@@ -640,6 +640,11 @@ body.home .header:not(.scrolled):not(:hover):not(:focus-within) .header-cta{visi
 .law-source{margin-top:40px;padding:20px 22px;background:var(--bg);border-left:3px solid var(--blue)}
 .law-source h3{font-size:15px;color:var(--ink);margin:0 0 8px}
 .law-source p{margin:4px 0;font-size:14px;color:var(--text)}
+.law-table{overflow-x:auto;margin:18px 0 6px;-webkit-overflow-scrolling:touch}
+.law-table table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;color:var(--text)}
+.law-table th,.law-table td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.law-table th{background:var(--bg);color:var(--ink);font-weight:700;white-space:nowrap}
+.law-table td b{color:var(--ink)}
 .law-source a{color:var(--blue);font-weight:700}
 .tech-pinned{margin-top:18px}
 /* 기술자료 메뉴: 구조물 안전점검 옆 + 를 누르면 법·지침·점검사례 펼침 */
