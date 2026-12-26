@@ -170,6 +170,13 @@ const techFilter = () => {
 };
 techFilter();
 
+// 기술자료 폴더 옆 숫자: 화면에 있는 카드(블로그 글 + 법·지침 고정 카드) 수를 분야별로 센다
+document.querySelectorAll('.tech-folder').forEach(f => {
+  const em = f.querySelector('em'); if (!em) return;
+  const cards = [...document.querySelectorAll('.tech-card')];
+  em.textContent = cards.filter(c => f.dataset.area === 'all' || c.dataset.area === f.dataset.area).length;
+});
+
 // 기술자료: 블로그에서 자동으로 가져온 글(assets/data/blog.json)이 있으면 카드로 표시
 (() => {
   const grid = document.querySelector('.tech-grid');
@@ -184,7 +191,7 @@ techFilter();
       a.append(f); return a;
     }));
     const box = document.querySelector('.tech-folders');
-    if (box) box.querySelectorAll('.tech-folder').forEach(f => { const fixed = [...document.querySelectorAll('.tech-pinned .tech-card')].filter(c => f.dataset.area === 'all' || c.dataset.area === f.dataset.area).length; const n = fixed + (f.dataset.area === 'all' ? posts.length : posts.filter(p => p.area === f.dataset.area).length); const em = f.querySelector('em'); if (em) em.textContent = n; });
+    if (box) box.querySelectorAll('.tech-folder').forEach(f => { const n = f.dataset.area === 'all' ? posts.length : posts.filter(p => p.area === f.dataset.area).length; const em = f.querySelector('em'); if (em) em.textContent = n; });
     techFilter(); // 분류 칩은 tech.html 정적 목록(sync_blog.py)에 있는 것을 그대로 씀
   }).catch(() => {});
 })();
