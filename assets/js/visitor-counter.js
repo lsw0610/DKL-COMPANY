@@ -20,6 +20,32 @@
     return;
   }
 
+  // Where the visitor came from: UTM tags, else the referrer host, else 'direct'.
+  // Only short, cleaned text is sent (never a full URL or query string), once per browser session.
+  const SOURCE_KEY = 'dkl.visitorSource.v1';
+  const cleanPart = (value) => String(value || '')
+    .replace(/[^\p{L}\p{N} ._+-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  const sourceFromPage = () => {
+    const params = new URLSearchParams(location.search);
+    const utm = [params.get('utm_source'), params.get('utm_medium'), params.get('utm_campaign')]
+      .map(cleanPart).filter(Boolean);
+    if (utm.length) return utm.join(' / ');
+    let host = '';
+    try { host = new URL(document.referrer).hostname; } catch { /* no referrer */ }
+    if (!host || host === location.hostname) return 'direct';
+    return cleanPart(host.replace(/^www\./, '')) || 'direct';
+  };
+  let source;
+  try {
+    source = sessionStorage.getItem(SOURCE_KEY);
+    if (!source) {
+      source = sourceFromPage();
+      sessionStorage.setItem(SOURCE_KEY, source);
+    }
+  } catch {
+    source = sourceFromPage();
+  }
+
   let visitorId;
   let token;
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -45,7 +71,7 @@
   request.action = endpoint.href;
   request.target = frame.name;
   request.hidden = true;
-  for (const [name, value] of Object.entries({visitorId, token, origin: location.origin})) {
+  for (const [name, value] of Object.entries({visitorId, token, origin: location.origin, source})) {
     const input = document.createElement('input');
     input.type = 'hidden';
     input.name = name;
