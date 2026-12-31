@@ -71,7 +71,22 @@
   request.action = endpoint.href;
   request.target = frame.name;
   request.hidden = true;
-  for (const [name, value] of Object.entries({visitorId, token, origin: location.origin, source})) {
+  // Page views: only the page path (no query or hash), and never from the owner's own devices.
+  const OWNER_KEY = 'dkl.owner.v1';
+  try {
+    if (location.hash === '#dkl-owner-on') localStorage.setItem(OWNER_KEY, '1');
+    if (location.hash === '#dkl-owner-off') localStorage.removeItem(OWNER_KEY);
+  } catch { /* storage unavailable */ }
+  let isOwner = false;
+  try { isOwner = localStorage.getItem(OWNER_KEY) === '1'; } catch { /* storage unavailable */ }
+  const pagePath = () => {
+    const path = location.pathname.replace(/index\.html$/, '')
+      .replace(/[^A-Za-z0-9._\/-]/g, '').slice(0, 120);
+    return path || '/';
+  };
+  const fields = {visitorId, token, origin: location.origin, source};
+  if (!isOwner) fields.page = pagePath();
+  for (const [name, value] of Object.entries(fields)) {
     const input = document.createElement('input');
     input.type = 'hidden';
     input.name = name;
