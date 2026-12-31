@@ -85,7 +85,11 @@
     return path || '/';
   };
   const fields = {visitorId, token, origin: location.origin, source};
-  if (!isOwner) fields.page = pagePath();
+  if (!isOwner) {
+    fields.page = pagePath();
+    // Only the device kind is sent: 'mobile' or 'desktop'. No user agent string.
+    fields.device = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop';
+  }
   for (const [name, value] of Object.entries(fields)) {
     const input = document.createElement('input');
     input.type = 'hidden';
