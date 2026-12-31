@@ -158,7 +158,8 @@ const techFilter = () => {
     history.replaceState(null, '', location.pathname + '#' + f.dataset.area); });
   chips.forEach(c => c.onclick = () => { pick(chips, c.classList.contains('is-on') ? null : c); apply(); }); // 다시 누르면 폴더 전체
   const open = () => {
-    const want = new URLSearchParams(location.search).get('cat'), hash = location.hash.slice(1);
+    const RENAMED = { '설계기준': '국가설계기준(지반)' }; // 예전 주소 ?cat=설계기준 도 새 이름으로 엽니다
+    const raw = new URLSearchParams(location.search).get('cat'), want = RENAMED[raw] || raw, hash = location.hash.slice(1);
     const byHash = folders.find(x => x.dataset.area === hash);
     const c = !byHash && want && chips.find(x => x.dataset.cat === want);
     const f = c ? folders.find(x => x.dataset.area === c.dataset.area) : (byHash || (want && folders.find(x => x.querySelector('span')?.textContent === want)) || folders[0]);
