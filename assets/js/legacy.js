@@ -201,8 +201,11 @@ form?.addEventListener('submit', e=>{
  const token=String(Date.now())+Math.random().toString(36).slice(2);
  waitingToken=token;submit.disabled=true;status.textContent='접수 내용을 전송하고 있습니다…';
  const payload=document.createElement('form');payload.method='POST';payload.action=endpoint;payload.target=makeIframe().name;payload.style.display='none';
+ const quoteLines=[['옹벽 높이(m)','height'],['옹벽 길이(m)','length'],['준공연도','built'],['희망 일정','schedule']].map(([label,key])=>{const v=($(key)?.value||'').trim();return v?label+': '+v:'';}).filter(Boolean);
+ const quoteText=quoteLines.length?'[견적 요청 정보] '+quoteLines.join(' / '):'';
  const fields=['subject','region','facility','request','location','name','phone','email','organization','calltime','message'];
- fields.forEach(key=>{const inp=document.createElement('input');inp.name=key;inp.value=$(key)?.value||'';payload.append(inp);});
+ fields.forEach(key=>{const inp=document.createElement('input');inp.name=key;inp.value=key==='message'?[quoteText,$(key)?.value||''].filter(Boolean).join('\n\n'):($(key)?.value||'');payload.append(inp);});
+ ['height','length','built','schedule'].forEach(key=>{const inp=document.createElement('input');inp.name=key;inp.value=$(key)?.value||'';payload.append(inp);});
  for(const [key,value] of Object.entries({token,consent:'yes',website:$('botTrap').value})){const inp=document.createElement('input');inp.name=key;inp.value=value;payload.append(inp);}
  document.body.append(payload);
  // Leave the submitting form attached until the hidden iframe has navigated.

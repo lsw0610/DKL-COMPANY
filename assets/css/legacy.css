@@ -664,3 +664,8 @@ background:linear-gradient(0deg,#ffffffb0,#ffffffb0),repeating-linear-gradient(0
 .legacy .direction-map-fallback .pin{width:26px;height:26px;border-radius:50% 50% 50% 0;background:#008bc2;transform:rotate(-45deg);margin-bottom:10px;box-shadow:0 6px 14px #008bc255}
 .legacy .direction-map-fallback b{font-size:17px}.legacy .direction-map-fallback small{font-size:13px;color:#4b6475}
 .legacy .direction-map-frame{z-index:1;background:transparent}
+
+/* 견적 요청 정보 입력 칸 */
+.quote-fields{border:1px solid #d7dee6;border-radius:6px;padding:16px 16px 4px;margin:0 0 16px}
+.quote-fields legend{font-weight:700;padding:0 6px;color:#0b253d}
+.quote-fields legend small{font-weight:400;color:#5b6b7a}
