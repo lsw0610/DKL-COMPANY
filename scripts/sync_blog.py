@@ -31,12 +31,12 @@ LIMIT = 30
 # 기술자료 폴더(사업영역). 글마다 하나의 폴더에 넣습니다. (폴더id, 이름)
 AREAS = [("safety", "구조물 안전점검"), ("structure", "구조검토"), ("survey", "측량"), ("development", "개발행위")]
 # 블로그 카테고리로 폴더를 정합니다. 구조물 안전점검 아래 하위 카테고리(법·지침·점검사례)도 안전점검 폴더.
-CATEGORY_AREA = {"구조물 안전점검": "safety", "법": "safety", "지침": "safety", "점검사례": "safety", "국가설계기준(지반)": "structure", "설계기준": "structure", "설계사례": "structure", "측량기준": "survey", "측량사례": "survey", "개발행위사례": "development",
+CATEGORY_AREA = {"구조물 안전점검": "safety", "법": "safety", "지침": "safety", "점검사례": "safety", "국가설계기준(지반)": "structure", "설계기준": "structure", "설계사례": "structure", "국가설계기준(측량)": "survey", "측량기준": "survey", "측량사례": "survey", "개발행위사례": "development",
                  "안전진단전문기관": "safety", "시설물 법 및 지침": "safety",
                  "구조검토": "structure", "측량": "survey", "개발행위": "development"}
 # 폴더 안에 항상 보여 줄 분류 칩(글이 없어도 표시).
 SUBCATS = {"safety": ["법", "지침", "점검사례"], "structure": ["국가설계기준(지반)", "설계사례"],
-           "survey": ["측량기준", "측량사례"], "development": ["법", "개발행위사례"]}
+           "survey": ["국가설계기준(측량)", "측량사례"], "development": ["법", "개발행위사례"]}
 # 카테고리로 정해지지 않으면 제목 낱말로 정합니다(위에서부터 먼저 맞는 것). 그래도 없으면 구조물 안전점검.
 AREA_KEYWORDS = [("development", ["개발행위", "토지형질", "형질변경"]),
                  ("survey", ["측량"]),
